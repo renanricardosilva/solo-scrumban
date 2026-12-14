@@ -1,0 +1,15 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+
+# Packaged builds of the skill (distributed as release assets, not versioned)
+*.skill
+*.zip
+
+# Python (if scripts are ever added)
+.venv/
+__pycache__/

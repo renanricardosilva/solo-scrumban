@@ -1,0 +1,52 @@
+# Working process
+
+How this project is run: Scrum adapted for one person, with a Kanban board in GitHub Projects and GitHub as the central tool. It follows the [solo-scrumban](https://github.com/renanricardosilva/solo-scrumban) method, version X.Y.Z.
+
+## Roles
+
+- **Product Owner and developer:** <name>, who sets priorities, makes product decisions and does the work.
+- **Scrum Master and technical review:** an AI assistant, which runs the events, reviews code, writing and decisions, and proposes alternatives.
+
+## Sprints
+
+- **Length:** six working days (Monday to Saturday), Sunday off.
+- **Planning:** each sprint has a **goal**, a **commitment** and **stretch** items (label `stretch`), recorded in a GitHub milestone, with a day-by-day plan.
+- **Daily scrum:** at the start of each session — what was done, what got in the way, what to do today.
+- **End-of-day wrap-up:** at the end of each session — point calibration (estimated vs. perceived, commented on the issue) and sprint projection.
+- **Closing:** review (what was delivered, against the goal) and retrospective (how the work went and what changes), recorded in `docs/retrospectives/`.
+
+## Estimation: planning poker
+
+- Points on the Fibonacci sequence (1, 2, 3, 5, 8, 13), in the board's **Points** field; issues above 8 are split.
+- Points are **relative, not hours**.
+- **Calibration:** at the end of each day, a short comment on each issue worked on ("estimated 5 · perceived 3: why").
+- **Velocity:** sum of the points of the issues delivered in a sprint, checked at the retrospective.
+
+## Issue flow
+
+1. The issue is born with a Conventional Commits title, **verifiable acceptance criteria** as checkboxes and dependencies in *Relationships → Blocked by*.
+2. When work starts, the card moves to **In Progress** (limit: 1) and the work happens on its own branch.
+3. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+4. The PR carries the issue title, describes what it delivers with evidence and closes the issue with `Closes #N`; the card moves to **In Review**.
+5. Continuous integration: tests run on every PR; `main` is protected.
+6. **Squash and merge**, branch deletion and local `main` update.
+
+## Definition of Done
+
+An issue is only done when:
+
+- every acceptance criterion has been checked and ticked;
+- the code runs from scratch following the README, in a fresh `.venv`, with dependencies pinned in `requirements*.txt`;
+- there is at least one test for the main rule of the deliverable;
+- the work is merged into `main` through a reviewed PR, with green tests;
+- the README and ADRs reflect what was done.
+
+## Decisions
+
+Architecture and method decisions are recorded as ADRs in `docs/decisions/`.
+
+## Velocity history
+
+| Sprint | Period | Planned | Delivered | Sessions | Pts/session |
+|--------|--------|---------|-----------|----------|-------------|
+| 1 | mm/dd to mm/dd/yyyy | X + Y (stretch) | X | N | X/N |

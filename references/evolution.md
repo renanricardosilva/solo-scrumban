@@ -1,0 +1,73 @@
+# Evolving the method and the skill
+
+## How the skill changes
+
+1. **Origin:** every change comes from data (a retrospective, a repeated stumble, a metric) or from a state-of-the-art practice proposed as an experiment.
+2. **Proposal:** at the retrospective, Claude asks "should any change from this sprint become a rule of the skill?" and drafts it: the passage, the file, the reason and the originating sprint.
+3. **Decision:** the PO's (Renan). Without approval, the idea stays in this file as "to try".
+4. **Delivery:** issue + PR in the skill repository (same flow as the projects), `CHANGELOG.md` updated, SemVer version:
+   - **patch** (1.0.x): fixes to wording, examples, commands;
+   - **minor** (1.x.0): new rule, template or practice;
+   - **major** (x.0.0): change to roles, the sprint cycle or the Definition of Done.
+5. **Rollout:** ongoing projects adopt the change in the next sprint; each project's `docs/processo.md` records any local difference.
+
+Limit: **at most one new experiment per sprint**, with a time box (usually one sprint) and a success criterion defined upfront. Methods change well when they change a little at a time.
+
+## Metrics that feed the evolution
+
+| Metric | Where | What for |
+|---|---|---|
+| Velocity (planned vs. delivered) | `docs/processo.md` | capacity for the next sprint |
+| Points per session | retrospective | daily projection and planning |
+| Calibration (estimated vs. perceived) | issue comments → retro | tune the poker; find underestimated kinds of work |
+| Retro promises kept | next retrospective | know whether changes stick |
+| Added scope | retrospective | spot optimistic planning or frequent discovery |
+| Cycle time per issue (to try) | board dates | see where work waits |
+
+## Practices: adopted and to try
+
+References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, SemVer 2.0, Keep a Changelog, ADRs (Michael Nygard; MADR format), Diátaxis (documentation), Clean Code / Refactoring (Martin, Fowler), data engineering practices (layers, idempotency, data contracts).
+
+### Adopted
+
+| Practice | Since |
+|---|---|
+| Sprint with goal, commitment and stretch (`stretch`) | chuva-es S3 |
+| Fibonacci planning poker; velocity at the retro | chuva-es S3 |
+| Day-by-day plan; daily at the start of each session | chuva-es S4–S5 |
+| 6-day sprint (Mon–Sat) with a planned day off | chuva-es S5 |
+| End-of-day wrap-up with calibration on the issue | chuva-es S6 |
+| Issue → branch → Conventional Commits → PR (`Closes #N`) → squash | chuva-es S1 |
+| Issue and PR titles in Conventional Commits; acceptance criteria as checkboxes | chuva-es |
+| Native issue dependencies (Blocked by / Is blocking) | chuva-es |
+| ADRs with dated revisions | chuva-es S1 |
+| Written retrospective in the repository | chuva-es S1 |
+| CI with pytest and `main` protected by a ruleset | ar-saude-es S1 |
+| README recipe tested from scratch | chuva-es S3 |
+| One `.venv` per project; pinned `requirements.txt` / `requirements-dev.txt` | ar-saude-es; rule in skill v1.2.0 |
+
+### To try (proposals; PO decides)
+
+Each with the problem it solves and a success criterion. Claude proposes at most one per retrospective, when the problem shows up.
+
+| Practice | Problem it solves | Experiment and criterion |
+|---|---|---|
+| **Explicit Product Goal** (Scrum Guide 2020) in the README | Good sprints that don't add up to a clear destination | One sentence above the roadmap; at the review, say how much the sprint moved toward it. Success: the PO uses it to cut scope at least once. |
+| **Visible WIP limit** and an `In Review` column | Issues stalled waiting for PR or review | One sprint with a limit of 1 In Progress. Success: no issue spends more than a day In Review. |
+| **Cycle time and work item age** (Kanban Guide) | Point calibration alone doesn't show waiting | Record start and end dates; at the retro, the 2 slowest issues and why. |
+| **Throughput forecasting / Monte Carlo** | Points still vary a lot on new kinds of work (QGIS, Power BI) | After 10 sprints, compare the item-based forecast with the point-based one. |
+| **`ruff` + `pre-commit`** | Formatting and lint depend on manual review | Set it up in one project; success: zero style comments in the sprint's reviews. |
+| **Data schema validation** (pandera or SQL tests) | A source layout change silently breaks the load | One contract for the main source; success: the break shows up as a red test. |
+| **YAML issue forms** (`.github/ISSUE_TEMPLATE/*.yml`) | Forgotten fields in issues | Convert the task template; success: issues always have criteria. Caveat: forms lose free Markdown editing. |
+| **Sprint burn-up chart** | Daily projection done only in one's head | Simple chart at the retro (points delivered per day vs. commitment). |
+| **Varied retro formats** (4Ls, Starfish, Mad-Sad-Glad) | Repetitive retros after many sprints | A different format every 4 sprints, keeping the file's fixed sections. |
+| **Diátaxis for docs** (tutorial, how-to, reference, explanation) | `docs/` growing without a map | An index in `docs/README.md` classifying each document. |
+| **`uv`** (environment and lock file in one tool) | `pip` + hand-pinned requirements don't lock transitive dependencies | Try in a new project; success: environment rebuilt identically on another machine with one command. |
+| **Docker / devcontainer** | Environment hard to rebuild on another machine | When a third person (e.g., a colleague) needs to run the project. |
+| **Releases with tags and a CHANGELOG** | Public deliveries without milestones | Tag `vX.Y.Z` at the end of each roadmap stage. |
+
+## Experiment log
+
+| Sprint | Project | Experiment | Result | Decision |
+|---|---|---|---|---|
+| — | — | — | — | — |
