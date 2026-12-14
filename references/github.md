@@ -32,24 +32,37 @@ When a command has a variable part, Claude fills it in. If Claude doesn't know t
 
 ## Kanban board (GitHub Projects)
 
-One Project per repository (e.g., `chuva-es`), linked to it.
+The board is **GitHub's own Kanban project template**, used as it comes, so a new user's board works with the skill from the first day. One Project per repository, named after it and linked to it.
 
-**Columns (Status field):** `Backlog` → `Todo` → `In Progress` → `In Review` → `Done`.
+**Columns (Status field):** `Backlog` → `Ready` → `In progress` → `In review` → `Done`.
 
 - `Backlog`: not yet planned for a sprint.
-- `Todo`: in the current sprint's commitment or stretch.
-- `In Progress`: being worked on. **WIP limit: 1** (2 if one is blocked).
-- `In Review`: PR open, waiting for CI and the acceptance-criteria check.
+- `Ready`: in the current sprint's commitment or stretch, ready to be picked up.
+- `In progress`: being worked on. **WIP limit: 1** (2 if one is blocked).
+- `In review`: PR open, waiting for CI and the acceptance-criteria check.
 - `Done`: merged and issue closed.
 
-**Fields:** `Status`, `Points` (number). The sprint is the issue's milestone.
+**Fields:** `Status` and **`Estimate`** (number), both from the template. Planning poker points go in `Estimate`. The sprint is the issue's milestone.
+
+### Setting it up (once per project)
+
+1. **Create from the template:** your profile or organization → **Projects** → **New project** → **Kanban**.
+2. **Name** it after the repository: `...` → **Settings** → project name. Set **visibility** there too (public if the repository is public and the board should be visible, e.g., in a portfolio; PO decision).
+3. **WIP limit:** on the `In progress` column, `...` → **Set limit** → `1`.
+4. **Link it to the repository:** in the repository, **Projects** tab (in a narrow window it hides under the `...` at the end of the tab bar) → **Link a project**. If there is no Projects tab, enable it in **Settings → General → Features → Projects**.
+5. **Workflows** (`...` → **Workflows**): keep **Auto-add to project** on, with the filter `is:issue is:open` for the repository, so new issues land on the board; keep **Item closed** and **Pull request merged** setting `Done`.
+6. **Repository setting:** **Settings → General → Pull Requests → Automatically delete head branches**, so merged branches go away on their own.
+
+### Using it
+
+- **Set an Estimate:** click the card's **title** to open the side panel; the `Estimate` field is on the right, next to Status. To set many at once, use a table view (the template's *Team items*) and edit the cells.
+- **Move cards** by dragging or by changing `Status` in the side panel.
+- **Column totals:** each column header shows the sum of `Estimate`, which is the sprint's remaining and delivered points at a glance.
 
 **Views:**
-- *Sprint board*: board filtered by the current milestone.
-- *Backlog*: table ordered by priority.
-- *Velocity (points per sprint)*: bar chart, X axis = milestone, sum of Points, filter `is:closed`.
-
-**Project workflows:** item added → `Todo` or `Backlog`; item closed → `Done` (the default "github-project-automation" does this).
+- *Board* (the template's *Backlog* view), filtered by the current milestone during the sprint: `milestone:"Sprint N - <goal>"`.
+- *Table* (the template's *Team items*) to edit estimates and order the backlog.
+- *Velocity (points per sprint)*: **Insights** → new chart, bar, X axis = Milestone, Y axis = sum of `Estimate`, filter `is:closed`.
 
 ## Milestones = sprints
 
@@ -78,7 +91,7 @@ Extra labels, created with `assets/scripts/create-labels.sh`:
 | `adr` | creates or revises a recorded decision |
 | `process` | change to the method (candidate for evolving the skill) |
 
-Points live in the Project's `Points` field, not in labels.
+Points live in the board's `Estimate` field, not in labels.
 
 ## Issues
 
@@ -86,7 +99,7 @@ The standard, as used in the reference project chuva-es (e.g., #42):
 
 - **Title in Conventional Commits format**, the same as the future PR and squash commit: `feat: Power BI conectado ao banco, com o modelo de dados`, `feat: views SQL de chuva mensal e climatologia por região`, `docs: fechamento da Sprint 6`.
 - **Body:** one sentence saying what the issue delivers, then **Critérios de aceite** as checkboxes. Criteria are concrete and verifiable (file paths, formats, what must not happen, e.g., "Nenhuma senha ou credencial no repositório"), and scope cuts are written into the criterion itself ("... fica para a história 1 (backlog)"). The last criterion is always **"Integrado ao `main` via PR revisado"**.
-- **Sidebar:** assignee: the PO; type label (`enhancement`, `documentation`, `bug`); the project (Status, Points); the sprint milestone; dependencies in **Relationships → Blocked by / Is blocking** (GitHub's native issue dependencies, not text in the body).
+- **Sidebar:** assignee: the PO; type label (`enhancement`, `documentation`, `bug`); the project (Status, Estimate); the sprint milestone; dependencies in **Relationships → Blocked by / Is blocking** (GitHub's native issue dependencies, not text in the body).
 - **On closing:** calibration comment `estimado X · percebido Y: motivo`.
 
 Templates: `assets/templates/<lang>/github/ISSUE_TEMPLATE/` (`task.md`/`tarefa.md`, `bug.md`, `spike.md`). Copy them to the repository's `.github/ISSUE_TEMPLATE/` (the templates folder is named `github/`, without the dot, so the skill repository itself doesn't pick them up and remote tools can write it).
@@ -238,7 +251,7 @@ Calibration comment:
 gh issue comment 78 --body "Fechamento 09/12: estimado 5 · percebido 8 — QGIS travado no layout."
 ```
 
-Project fields (Points, Status) and issue dependencies need GraphQL (`gh project item-edit`). If it is unavailable, Claude lists what the PO should set on the board, item by item.
+Project fields (Status, Estimate), linking the project and issue dependencies need GraphQL (`gh project item-edit`, `gh project link`). If it is unavailable, Claude lists what the PO should set on the board, item by item.
 
 ## New project
 
@@ -248,7 +261,7 @@ Scrum Master's checklist (each item can be an issue of sprint 1, "Fundação"):
 2. Repository (public, if the PO wants it open), `README.md`, language `.gitignore`, license.
 3. Copy from `assets/templates/<lang>/`: `github/ISSUE_TEMPLATE/*` → `.github/ISSUE_TEMPLATE/`, `github/pull_request_template.md` → `.github/`, the process doc (filled in), the ADR template as `0000` in the decisions folder and the retrospective template in the retrospectives folder. pt-BR: `docs/processo.md`, `docs/decisoes/0000-modelo.md`, `docs/retrospectivas/_modelo.md`. en: `docs/process.md`, `docs/decisions/0000-template.md`, `docs/retrospectives/_template.md`.
 4. Create the extra labels (`assets/scripts/create-labels.sh`).
-5. Create the Project with columns, the Points field and the views above, linked to the repository.
+5. Create the board from GitHub's Kanban template and set it up as in [Kanban board](#kanban-board-github-projects) (name, WIP limit, link, workflows, auto-delete branches).
 6. README with: question or problem, product vision, user stories, stated limits, **roadmap in stages**, status, how to run, working method, author.
 7. ADR 0001 with the first structural decision (data source, architecture).
 8. Python environment: `.venv` created and ignored, `requirements.txt` and `requirements-dev.txt` with pinned versions, interpreter selected in the editor (`references/quality.md#python-environment`).

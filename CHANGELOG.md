@@ -2,6 +2,16 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [2.1.0] — 2026-12-14
+
+### Changed
+
+- Board conventions follow **GitHub's Kanban project template** as it comes: columns Backlog → Ready → In progress → In review → Done, and points in its **Estimate** field (previously Todo and a custom Points field).
+
+### Added
+
+- Board setup and usage guide in `references/github.md`: create from the template, name and visibility, WIP limit 1 in progress, link to the repository, workflows, auto-delete of merged branches, setting Estimate, views and a velocity chart.
+
 ## [2.0.1] — 2026-12-14
 
 ### Fixed

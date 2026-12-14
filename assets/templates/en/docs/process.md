@@ -1,6 +1,6 @@
 # Working process
 
-How this project is run: Scrum adapted for one person, with a Kanban board in GitHub Projects and GitHub as the central tool. It follows the [solo-scrumban](https://github.com/renanricardosilva/solo-scrumban) method, version X.Y.Z.
+How this project is run: Scrum adapted for one person, with a Kanban board in GitHub Projects (GitHub's Kanban template: Backlog → Ready → In progress → In review → Done) and GitHub as the central tool. It follows the [solo-scrumban](https://github.com/renanricardosilva/solo-scrumban) method, version X.Y.Z.
 
 ## Project settings
 
@@ -29,7 +29,7 @@ Read by the AI Scrum Master at the start of every session. Change them here, by 
 
 ## Estimation: planning poker
 
-- Points on the Fibonacci sequence (1, 2, 3, 5, 8, 13), in the board's **Points** field; issues above 8 are split.
+- Points on the Fibonacci sequence (1, 2, 3, 5, 8, 13), in the board's **Estimate** field; issues above 8 are split.
 - Points are **relative, not hours**.
 - **Calibration:** at the end of each day, a short comment on each issue worked on ("estimated 5 · perceived 3: why").
 - **Velocity:** sum of the points of the issues delivered in a sprint, checked at the retrospective.
@@ -37,9 +37,9 @@ Read by the AI Scrum Master at the start of every session. Change them here, by 
 ## Issue flow
 
 1. The issue is born with a Conventional Commits title, **verifiable acceptance criteria** as checkboxes and dependencies in *Relationships → Blocked by*.
-2. When work starts, the card moves to **In Progress** (limit: 1) and the work happens on its own branch.
+2. When work starts, the card moves to **In progress** (limit: 1) and the work happens on its own branch.
 3. Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
-4. The PR carries the issue title, describes what it delivers with evidence and closes the issue with `Closes #N`; the card moves to **In Review**.
+4. The PR carries the issue title, describes what it delivers with evidence and closes the issue with `Closes #N`; the card moves to **In review**.
 5. Continuous integration: tests run on every PR; `main` is protected.
 6. **Squash and merge**, branch deletion and local `main` update.
 

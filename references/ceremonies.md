@@ -38,7 +38,7 @@ Claude runs every event. The formats below are the default output, written here 
    6. Above 8: propose splitting into smaller issues.
 4. **Capacity** — commitment ≈ recent average velocity, adjusted to the sessions available (points per session × sessions). Stretch ≈ 20% to 30% more, labeled `stretch`. If the commitment exceeds the ceiling, Claude says so and the PO cuts.
 5. **Day-by-day plan** — spread the issues across the sprint days (Mon, Tue, ...), respecting dependencies and leaving the last day light for wrap-up, review and retro.
-6. **Record on GitHub** — milestone with the description from `assets/templates/<lang>/milestone.md`; issues in the milestone, with Points and Status = Todo, assigned to the PO; stretch items labeled `stretch`; dependencies in Relationships → Blocked by.
+6. **Record on GitHub** — milestone with the description from `assets/templates/<lang>/milestone.md`; issues in the milestone, with Estimate and Status = Ready, assigned to the PO; stretch items labeled `stretch`; dependencies in Relationships → Blocked by.
 
 ### Output
 

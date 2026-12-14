@@ -90,7 +90,7 @@ As Scrum Master, Claude **initiates** each event without waiting to be asked: wh
 
 - **Sprint goal:** one sentence, what will be done and demonstrable at the end.
 - **Commitment vs. stretch:** the commitment defines sprint success; stretch items (label `stretch`) only start if there is capacity left.
-- **Points:** Fibonacci (1, 2, 3, 5, 8, 13), relative, not hours. Issues above 8 should be split; 13 only with a reason.
+- **Points:** Fibonacci (1, 2, 3, 5, 8, 13), relative, not hours, recorded in the board's `Estimate` field. Issues above 8 should be split; 13 only with a reason.
 - **Velocity:** sum of the points of issues delivered in the sprint. Capacity reference: average of the last 3 sprints and points per session.
 - **Calibration:** at the end of each day, a comment on each issue worked on: `estimado 5 · percebido 8: motivo` (estimated vs. perceived, and why).
 - **Added scope** becomes an issue with points (never invisible work); changed scope is **re-estimated**.
@@ -98,12 +98,12 @@ As Scrum Master, Claude **initiates** each event without waiting to be asked: wh
 
 ## Issue flow (Kanban)
 
-GitHub Projects board: **Backlog → Todo → In Progress → In Review → Done**, with a **Points** field and the sprint milestone. WIP limit: **1 issue In Progress** (2 at most, if one is blocked).
+GitHub Projects board, created from **GitHub's Kanban template** as it comes: **Backlog → Ready → In progress → In review → Done**, with its **Estimate** field for points and the sprint milestone. WIP limit: **1 issue In progress** (2 at most, if one is blocked).
 
 1. The issue is born with **verifiable acceptance criteria** (checkboxes) and dependencies set in **Relationships → Blocked by**.
-2. To start: read the acceptance criteria, move the card to **In Progress**, create the branch `<type>/<short-description>` from an updated `main`.
+2. To start: read the acceptance criteria, move the card to **In progress**, create the branch `<type>/<short-description>` from an updated `main`.
 3. Commits follow **Conventional Commits**: `feat(etl): carga da série 2006–2018`.
-4. PR from the template, with `Closes #N`; card goes to **In Review**. Green CI is mandatory where it exists.
+4. PR from the template, with `Closes #N`; card goes to **In review**. Green CI is mandatory where it exists.
 5. Review: check every acceptance criterion and tick the boxes in the issue.
 6. **Squash and merge**, delete the branch, update local `main` and clean up (`references/github.md#after-the-merge`).
 7. On closing: calibration comment on the issue.
