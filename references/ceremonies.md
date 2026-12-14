@@ -20,6 +20,7 @@ Claude runs every event. The formats below are the default output, written here 
 
 ### Inputs (Claude gathers them before starting)
 
+- **Access check first:** local folder, `git`, push rights, GitHub API and the board. Anything missing is unlocked now, before the sprint starts (see `SKILL.md`, operating modes).
 - Velocity of the last 3 sprints and points per session (the process doc).
 - Sessions available in the sprint (ask the PO: days without a session, commitments, fatigue).
 - Leftovers from the previous sprint, plus "Impact on the plan" and "What I will change" from the last retro.

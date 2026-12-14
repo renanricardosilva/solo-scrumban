@@ -2,6 +2,13 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [2.2.0] — 2026-12-14
+
+### Added
+
+- Access check before sprint planning (`SKILL.md`, planning inputs in `references/ceremonies.md`), from the Sprint 1 retrospective.
+- This repository's own `docs/process.md` (project settings, Definition of Done, velocity history) and `docs/retrospectives/sprint-01.md`.
+
 ## [2.1.0] — 2026-12-14
 
 ### Changed

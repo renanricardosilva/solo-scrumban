@@ -66,7 +66,7 @@ Guardrails in manager mode, whatever the access:
 - **Ask first** before anything destructive or hard to undo: force push, rewriting pushed history, deleting unmerged branches, deleting issues, milestones or files, changing repository settings or rulesets.
 - **Never handle secrets:** no tokens, passwords or keys typed or stored by Claude; authentication is the PO's (`gh auth login`, the GitHub link, a credential manager).
 
-**Access check at the start of a session:** Claude confirms what it can reach (local folder, `git`, push rights, GitHub API). If something is missing, it says exactly what would unlock it (e.g., "open this project in Claude Code" or "link your GitHub account to Claude") and switches to guided mode **only for that part**.
+**Access check at the start of a session, and always before sprint planning:** Claude confirms what it can reach (local folder, `git`, push rights, GitHub API). Access is settled before the sprint starts, not in the middle of it (lesson from this repository's Sprint 1). If something is missing, it says exactly what would unlock it (e.g., "open this project in Claude Code" or "link your GitHub account to Claude") and switches to guided mode **only for that part**.
 
 ## Sprint cycle
 
