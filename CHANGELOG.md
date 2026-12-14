@@ -2,6 +2,12 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [2.0.1] — 2026-12-14
+
+### Fixed
+
+- `.gitattributes` keeps LF line endings in `.sh` files on every checkout, so `assets/scripts/create-labels.sh` runs in Git Bash on Windows.
+
 ## [2.0.0] — 2026-12-14
 
 ### Changed
