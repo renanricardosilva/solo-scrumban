@@ -19,5 +19,5 @@ assignees: ""
 Antes de salvar:
 - Título em Conventional Commits (feat:, fix:, docs:, ...), igual ao do futuro PR.
 - Dependências em Relationships → Blocked by.
-- Milestone da sprint, projeto (Status e Points) e assignee.
+- Milestone da sprint, projeto (Status e Estimate) e assignee.
 -->

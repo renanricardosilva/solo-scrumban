@@ -1,6 +1,6 @@
 # Processo de trabalho
 
-Como o projeto é conduzido: Scrum adaptado para uma pessoa, com quadro Kanban no GitHub Projects e o GitHub como ferramenta central. Segue o método [solo-scrumban](https://github.com/renanricardosilva/solo-scrumban), versão X.Y.Z.
+Como o projeto é conduzido: Scrum adaptado para uma pessoa, com quadro Kanban no GitHub Projects (modelo Kanban do GitHub: Backlog → Ready → In progress → In review → Done) e o GitHub como ferramenta central. Segue o método [solo-scrumban](https://github.com/renanricardosilva/solo-scrumban), versão X.Y.Z.
 
 ## Configuração do projeto
 
@@ -29,7 +29,7 @@ Lida pelo Scrum Master (IA) no início de cada sessão. Para mudar, altere aqui,
 
 ## Estimativa: planning poker
 
-- Pontos na sequência de Fibonacci (1, 2, 3, 5, 8, 13), no campo **Points** do quadro; issues acima de 8 são quebradas.
+- Pontos na sequência de Fibonacci (1, 2, 3, 5, 8, 13), no campo **Estimate** do quadro; issues acima de 8 são quebradas.
 - Os pontos são **relativos, não horas**.
 - **Calibração:** ao fim de cada dia, um comentário curto em cada issue trabalhada ("estimado 5 · percebido 3: motivo").
 - **Velocidade:** soma dos pontos das issues entregues numa sprint, conferida na retrospectiva.
@@ -37,9 +37,9 @@ Lida pelo Scrum Master (IA) no início de cada sessão. Para mudar, altere aqui,
 ## Fluxo de uma issue
 
 1. A issue nasce com título em Conventional Commits, **critérios de aceite verificáveis** em caixinhas e dependências em *Relationships → Blocked by*.
-2. Ao começar, o cartão vai para **In Progress** (limite: 1) e o trabalho acontece numa branch própria.
+2. Ao começar, o cartão vai para **In progress** (limite: 1) e o trabalho acontece numa branch própria.
 3. Commits em [Conventional Commits](https://www.conventionalcommits.org/pt-br/).
-4. O PR leva o título da issue, descreve o que entrega com evidências e fecha a issue com `Closes #N`; o cartão vai para **In Review**.
+4. O PR leva o título da issue, descreve o que entrega com evidências e fecha a issue com `Closes #N`; o cartão vai para **In review**.
 5. Integração contínua: os testes rodam em cada PR; a `main` é protegida.
 6. **Squash and merge**, exclusão da branch e atualização da `main` local.
 

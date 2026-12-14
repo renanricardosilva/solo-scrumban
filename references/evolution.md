@@ -46,6 +46,7 @@ References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, S
 | README recipe tested from scratch | chuva-es S3 |
 | One `.venv` per project; pinned `requirements.txt` / `requirements-dev.txt` | ar-saude-es; skill v1.2.0 |
 | Project settings recorded per project; skill usable by any PO | skill v2.0.0 |
+| Board from GitHub's Kanban template (Ready, In review, Estimate) with WIP limit 1 in progress | skill v2.1.0 |
 
 ### To try (proposals; PO decides)
 
@@ -54,7 +55,6 @@ Each with the problem it solves and a success criterion. Claude proposes at most
 | Practice | Problem it solves | Experiment and criterion |
 |---|---|---|
 | **Explicit Product Goal** (Scrum Guide 2020) in the README | Good sprints that don't add up to a clear destination | One sentence above the roadmap; at the review, say how much the sprint moved toward it. Success: the PO uses it to cut scope at least once. |
-| **Visible WIP limit** and an `In Review` column | Issues stalled waiting for PR or review | One sprint with a limit of 1 In Progress. Success: no issue spends more than a day In Review. |
 | **Cycle time and work item age** (Kanban Guide) | Point calibration alone doesn't show waiting | Record start and end dates; at the retro, the 2 slowest issues and why. |
 | **Throughput forecasting / Monte Carlo** | Points still vary a lot on new kinds of work (QGIS, Power BI) | After 10 sprints, compare the item-based forecast with the point-based one. |
 | **`ruff` + `pre-commit`** | Formatting and lint depend on manual review | Set it up in one project; success: zero style comments in the sprint's reviews. |
