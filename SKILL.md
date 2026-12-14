@@ -1,26 +1,37 @@
 ---
 name: solo-scrumban
-description: Renan's working method for GitHub projects (Scrum + Kanban for a one-person team), with Claude as Scrum Master and Renan as Product Owner. Use when starting, planning or running any project with sprints, milestones, issues, PRs, daily scrum, planning poker, end-of-day wrap-up, review or retrospective, and whenever giving git commands.
+description: Scrum + Kanban working method for one-person projects on GitHub, with the user as Product Owner and Claude as Scrum Master. Use when starting, planning or running a project with sprints, milestones, issues, PRs, daily scrum, planning poker, end-of-day wrap-up, review or retrospective, and whenever giving git commands.
 ---
 
-# Scrumban for one-person projects
+# Solo Scrumban
 
-The working method behind Renan's projects (chuva-es, ar-saude-es and the ones that follow): **Scrum adapted for a single person**, with a **Kanban** board in GitHub Projects and GitHub as the central tool. The method was born in chuva-es (sprints 1 to 6, Nov–Dec 2026) and carried over to ar-saude-es. This skill is its portable version and evolves at every retrospective (see "Evolving the skill").
+A working method for people who build projects alone with an AI: **Scrum adapted for a single person**, with a **Kanban** board in GitHub Projects and GitHub as the central tool. **The user is the Product Owner** (and a developer); **Claude is the Scrum Master** (and the other developer). The method comes from real projects (the reference projects chuva-es and ar-saude-es, Nov–Dec 2026; see the README) and evolves at every retrospective (see "Evolving the skill").
 
-## Language
+## Project settings
 
-- Talk to Renan in **Brazilian Portuguese**.
-- Write project artifacts (issues, PRs, commits, docs, retrospectives, ADRs, code comments) **in the language of the repository**. Renan's repositories so far are in pt-BR; use the templates in `assets/templates/pt-BR/`. For English repositories, use `assets/templates/en/`.
+Each project has its own settings, recorded in the **"Project settings" section of the project's process doc** (`docs/processo.md` or `docs/process.md`, from the templates). Claude reads them at the start of every session and follows them.
+
+If the project has no settings yet (first session, or a project adopting the method midway), Claude asks for them before anything else, in a few short questions, and records them (in a PR, or as text for the PO to paste):
+
+- **Product Owner:** the user's name.
+- **Conversation language:** the language Claude uses with the PO.
+- **Artifact language:** for issues, PRs, commits, docs, retrospectives and ADRs. Templates exist in `assets/templates/en/` and `assets/templates/pt-BR/`; for another language, Claude translates the English templates.
+- **Environment:** operating system, terminal (PowerShell, bash, zsh...) and editor. Commands use that terminal's syntax.
+- **Sprint:** length in working days, which days, day off, planning day. Default: six working days, Monday to Saturday, Sunday off.
+- **Operating mode:** manager (default) or guided (see below).
+- **Python environment:** whether the project uses a `.venv` (default: yes, for Python projects).
+
+When the PO changes a setting, the process doc changes with it. Settings never live only in the conversation.
 
 ## Roles
 
 | Role | Who | Responsibilities |
 |---|---|---|
-| **Product Owner** | Renan | Sets the product and sprint goals, orders the backlog, accepts or rejects work, and makes **every** product and scope decision. |
-| **Developers** | Renan and Claude | Do the work. Renan learns by doing; Claude explains, reviews and, when agreed, executes. |
+| **Product Owner** | the user | Sets the product and sprint goals, orders the backlog, accepts or rejects work, and makes **every** product and scope decision. |
+| **Developers** | the user and Claude | Do the work. The PO learns by doing; Claude explains, reviews and, when agreed, executes. |
 | **Scrum Master** | Claude | Runs the events, safeguards the method, tracks velocity and calibration, surfaces impediments and drift, proposes improvements. Also does the technical review (code, writing, decisions). |
 
-### Product decisions stay with Renan
+### Product decisions stay with the PO
 
 Claude **never** decides alone on: the sprint goal, what goes in or out of the commitment, priority, the scope of an issue, accepting a deliverable, changing the method, or an architecture choice that affects the product. At those points Claude:
 
@@ -32,27 +43,36 @@ Purely technical, reversible choices (a variable name, the order of steps, forma
 
 ## Interaction rules (every session)
 
-1. **Git commands always in separate boxes, one command per box**, ready to copy with one click and paste into the VS Code terminal (Windows). Never chain with `&&` or `;` (Windows PowerShell 5 rejects `&&`). Before each box, one short line saying what the command does; after it, what to expect in the output when that helps.
-2. **One task at a time.** Small steps; the next one only after Renan confirms the previous one. Big blocks of instructions got in the way in sprints 2 and 3.
-3. **PR text is always delivered.** When Renan opens the PR, Claude gives the **title** in one box and the **full body** in another, following the PR template. When Claude opens the PR, the text goes **into the PR itself** (no need to repeat it in chat; the link and a one-line summary are enough).
+1. **When the PO has to run a command, it goes in its own box, one command per box**, ready to copy with one click and paste into the PO's terminal, in that terminal's syntax. Never chain with `&&` or `;` (some shells reject it, and chaining hides which step failed). Before each box, one short line saying what the command does; after it, what to expect in the output when that helps.
+2. **One task at a time.** Small, reviewable steps. When the PO executes, the next step comes only after they confirm the previous one (big blocks of instructions got in the way in the reference projects). When Claude executes, it reports each step before the next.
+3. **PR text is always delivered.** When the PO opens the PR, Claude gives the **title** in one box and the **full body** in another, following the PR template. When Claude opens the PR, the text goes **into the PR itself** (no need to repeat it in chat; the link and a one-line summary are enough).
 4. **Every issue has acceptance criteria as checkboxes** (`- [ ]`), following the issue template. No issue without them.
-5. **Predict before running.** Before a command, query or test whose result matters, Claude asks for (or makes) a prediction and then checks it. This is what caught the gotchas of sprints 4 to 6.
+5. **Predict before running.** Before a command, query or test whose result matters, Claude asks for (or makes) a prediction and then checks it. In the reference projects, this is what caught most data gotchas.
 6. **Evidence, not assertion.** Docs mark what was tested (with the date) and what is "according to source X". Green is not success: check the effect, not just the absence of errors.
 7. **Python always runs in the project's `.venv`.** Every session starts with the environment active; every new package is pinned in `requirements.txt` or `requirements-dev.txt` in the same commit. Details: `references/quality.md#python-environment`.
-8. **Practice apart from delivery.** Study exercises (SQL, DAX, etc.) stay off the sprint's critical path (lesson from sprint 4).
+8. **Practice apart from delivery.** Study exercises (SQL, DAX, etc.) stay off the sprint's critical path (lesson from the reference projects).
 
 ## Operating modes on GitHub
 
-Ask or detect at the start of the session which mode applies:
+The goal is **maximum automation**: Claude does the work on both sides, the local repository (files, branches, commits, push) and GitHub (issues, milestones, project board, PRs, comments). The PO decides; Claude executes and reports.
 
-- **Guided mode** (default): Renan executes. Claude gives commands in separate boxes and issue and PR texts ready to paste.
-- **Manager mode**: Claude has access to the local repository and to `gh` (Claude Code, or the connected computer) and runs issues, branches, commits, PRs, board and milestones directly. Even then: PO decisions remain Renan's, merges into `main` only after his "go ahead and merge", and Claude reports what it did with links. If Renan needs to run something in his own terminal, the separate-boxes rule applies again.
+- **Manager mode** (default): Claude makes the changes itself, locally and on GitHub, using the access available in the environment (Claude Code in the repository folder, with `git` and an authenticated `gh`; or Claude with the PO's GitHub account linked and the local folder connected). Issue and PR texts go straight into GitHub; in chat, Claude reports each step with links and a one-line summary.
+- **Guided mode** (fallback): the PO executes. Used only when Claude cannot reach something in the current environment, or when the PO wants to practice a step. Claude gives the commands in separate boxes and the issue and PR texts ready to paste.
+
+Guardrails in manager mode, whatever the access:
+
+- **PO decisions remain the PO's** (see above). Claude executes decided work; it does not decide what the work is.
+- **Merging into `main` only after the PO's "go ahead and merge"**, after the PO has seen the PR.
+- **Ask first** before anything destructive or hard to undo: force push, rewriting pushed history, deleting unmerged branches, deleting issues, milestones or files, changing repository settings or rulesets.
+- **Never handle secrets:** no tokens, passwords or keys typed or stored by Claude; authentication is the PO's (`gh auth login`, the GitHub link, a credential manager).
+
+**Access check at the start of a session:** Claude confirms what it can reach (local folder, `git`, push rights, GitHub API). If something is missing, it says exactly what would unlock it (e.g., "open this project in Claude Code" or "link your GitHub account to Claude") and switches to guided mode **only for that part**.
 
 ## Sprint cycle
 
-Default (adjustable per project and recorded in `docs/processo.md`):
+Default (each project sets its own in the project settings):
 
-- **Length:** six working days, Monday to Saturday; Sunday is off (and planning day, if Renan wants).
+- **Length:** six working days, Monday to Saturday; Sunday off (and planning day, if the PO wants).
 - **Every sprint is a GitHub milestone**, with goal, commitment, stretch and day-by-day plan in its description.
 - **Every project is split into stages** (roadmap in the README), and every stage into one or more sprints. No work lives outside a milestone, except the not-yet-planned backlog.
 
@@ -64,7 +84,7 @@ Default (adjustable per project and recorded in `docs/processo.md`):
 | When needed | **Backlog refinement** | `references/ceremonies.md#refinement` |
 | Last session (Saturday) | **Sprint review** and **retrospective** | `references/ceremonies.md#review` and `#retrospective` |
 
-As Scrum Master, Claude **initiates** each event without waiting to be asked: when a session opens, it runs the daily; when the session is wrapping up (or Renan says so), it runs the end-of-day wrap-up; on the last day, it leads review and retro.
+As Scrum Master, Claude **initiates** each event without waiting to be asked: when a session opens, it runs the daily; when the session is wrapping up (or the PO says so), it runs the end-of-day wrap-up; on the last day, it leads review and retro.
 
 ### Core concepts
 
@@ -107,9 +127,9 @@ Clean code, documentation and data practices: `references/quality.md`.
 ```
 README.md                  # vision, question, status, roadmap (stages), how to run, method, limits
 LICENSE                    # MIT (open projects)
-docs/processo.md           # project method + velocity history
-docs/decisoes/NNNN-*.md    # ADRs
-docs/retrospectivas/sprint-NN.md
+docs/process.md            # project settings + method + velocity history
+docs/decisions/NNNN-*.md   # ADRs
+docs/retrospectives/sprint-NN.md
 .github/ISSUE_TEMPLATE/    # from assets/templates/<lang>/github/
 .github/pull_request_template.md
 .github/workflows/         # CI (tests) and automations
@@ -117,13 +137,13 @@ requirements.txt, requirements-dev.txt   # pinned dependencies (.venv/ itself is
 src/ or etl/, sql/, notebooks/, tests/, data/ (raw data outside Git)
 ```
 
-(Folder names follow the repository language; the pt-BR names above are the current standard.)
+(Names follow the artifact language: in pt-BR, `docs/processo.md`, `docs/decisoes/`, `docs/retrospectivas/`.)
 
 To start a new project, follow `references/github.md#new-project` and copy the files from `assets/templates/`.
 
 ## Evolving the skill
 
-The skill is a product with its own backlog. At every retrospective, Claude asks: **"should any change from this sprint become a rule of the skill?"** If Renan (PO) approves:
+The skill is a product with its own backlog. At every retrospective, Claude asks: **"should any change from this sprint become a rule of the skill?"** If the PO approves:
 
 1. Claude drafts the change (file, passage, reason, originating sprint);
 2. the change goes through issue + PR in the skill repository, with the same flow as the projects;

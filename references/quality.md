@@ -1,6 +1,6 @@
 # Quality: code, documentation, data and lessons
 
-The goal is a repository that someone else (a recruiter, the next SEAMA administration, a colleague) can **read, run from scratch and audit**. Claude reviews all code and writing against these criteria and points out what is missing, and why.
+The goal is a repository that someone else (a recruiter, the next team, a colleague) can **read, run from scratch and audit**. Claude reviews all code and writing against these criteria and points out what is missing, and why.
 
 ## Contents
 
@@ -19,9 +19,9 @@ The goal is a repository that someone else (a recruiter, the next SEAMA administ
 Every Python project runs inside **its own virtual environment, `.venv`, at the repository root**. Nothing is installed globally, and nothing runs with the system Python.
 
 - **Create once per clone:** `python -m venv .venv`, with the Python version recorded in the README (and the same version in CI).
-- **Activate at the start of every session** (PowerShell: `.\.venv\Scripts\Activate.ps1`; Git Bash: `source .venv/Scripts/activate`). The prompt shows `(.venv)`. If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+- **Activate at the start of every session**, with the command for the project's terminal: Windows PowerShell `.\.venv\Scripts\Activate.ps1`; Git Bash on Windows `source .venv/Scripts/activate`; macOS and Linux `source .venv/bin/activate`. The prompt shows `(.venv)`. If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
 - **Check before trusting:** `python -c "import sys; print(sys.prefix)"` must print a path ending in `.venv`. A package that "isn't found" usually means the wrong interpreter, not a missing install.
-- **VS Code:** *Python: Select Interpreter* → `.venv`, so the terminal, the debugger and Jupyter use the same environment. Notebooks need `ipykernel` installed in the `.venv` and the `.venv` kernel selected.
+- **Editor:** point the editor at the `.venv` interpreter (VS Code: *Python: Select Interpreter* → `.venv`), so the terminal, the debugger and Jupyter use the same environment. Notebooks need `ipykernel` installed in the `.venv` and the `.venv` kernel selected.
 - **Dependencies are declared, with pinned versions:** `requirements.txt` (what the code needs to run) and `requirements-dev.txt` (starts with `-r requirements.txt`, plus `pytest`, linters, `ipykernel`), as in ar-saude-es. After `pip install <package>`, add it to the right file with `==<version>` in the same commit; don't dump `pip freeze` (it pins every transitive dependency and hides what the project really uses).
 - **`.venv/` is in `.gitignore`**; never commit it.
 - **Rebuild instead of repair:** if the environment gets into a strange state, delete `.venv` and recreate it from the requirements. That is also the test that the requirements are complete (part of the README recipe test).
@@ -64,10 +64,10 @@ Every claim has evidence: a file, a query, a test, or a dated source.
 6. Architecture (simple diagram).
 7. **How to run from scratch** — tested recipe, with date, one command per block, starting with cloning, creating and activating the `.venv` and installing the requirements.
 8. Roadmap in stages, with checkboxes.
-9. Working method (link to `docs/processo.md`) and decisions (links to ADRs).
+9. Working method (link to the process doc) and decisions (links to ADRs).
 10. Author.
 
-**docs/**: `processo.md` (method + velocity history), `decisoes/`, `retrospectivas/`, `ambiente.md` (how to rebuild the environment), validation documents and surveys.
+**docs/**: the process doc (project settings, method, velocity history), decisions, retrospectives, environment setup (how to rebuild it), validation documents and surveys. Names follow the artifact language (e.g., `process.md`, `decisions/`, `retrospectives/`, `environment.md`; in pt-BR, `processo.md`, `decisoes/`, `retrospectivas/`, `ambiente.md`).
 
 **Evidence markers:** *(testado em dd/mm/aaaa)* or *(segundo <fonte>, consultado em dd/mm/aaaa)* — "tested on" / "according to <source>, accessed on".
 
@@ -75,7 +75,7 @@ Every claim has evidence: a file, a query, a test, or a dated source.
 
 ## ADRs
 
-Template: `assets/templates/<lang>/docs/adr.md`. File `docs/decisoes/NNNN-short-title.md`, 4-digit numbering.
+Template: `assets/templates/<lang>/docs/adr.md`. File `docs/decisions/NNNN-short-title.md` (pt-BR: `docs/decisoes/`), 4-digit numbering.
 
 - Sections: date, status, related ADRs; context (with findings and measurements); decision (numbered); alternatives considered (and why they lost); consequences (benefits and trade-offs); dated revisions.
 - ADRs are never deleted: when a decision changes, it gets a **Revision (dd/mm/yyyy)** section or is superseded (`Status: substituída pela 0009`).
@@ -97,7 +97,7 @@ Template: `assets/templates/<lang>/docs/adr.md`. File `docs/decisoes/NNNN-short-
 
 - Doubts about the data are **hypotheses to test**, not guesses to pick. Record the ones that fail too.
 - **Read the documentation before forming hypotheses** (the INMET API would have shown up in a prior read).
-- **Predict before running, check afterwards.** Claude asks Renan for a prediction before important queries.
+- **Predict before running, check afterwards.** Claude asks the PO for a prediction before important queries.
 - **Description ≠ inference:** small differences can be real as averages but not as climate; keep the limits visible.
 - **Test with an outsider:** 5 minutes with someone who doesn't know the project reveal what is confusing.
 
@@ -110,7 +110,7 @@ Template: `assets/templates/<lang>/docs/adr.md`. File `docs/decisoes/NNNN-short-
 
 ## Lessons learned
 
-Consolidated from the retrospectives (chuva-es 1–6, ar-saude-es 1). Claude brings up the relevant lesson when the risk appears, not as a list at the start of a session.
+Consolidated from the retrospectives of the reference projects, where the method was born (chuva-es sprints 1–6, ar-saude-es sprint 1); each new project adds its own. Claude brings up the relevant lesson when the risk appears, not as a list at the start of a session.
 
 | Lesson | Origin |
 |---|---|
@@ -122,7 +122,7 @@ Consolidated from the retrospectives (chuva-es 1–6, ar-saude-es 1). Claude bri
 | One task at a time | chuva-es S2 |
 | Mark *(testado)* / *(segundo...)* in docs | chuva-es S2 |
 | Read the acceptance criteria before starting | chuva-es S3 |
-| Close unused VS Code tabs | chuva-es S3 |
+| Close unused editor tabs | chuva-es S3 |
 | Split big stories (functional vs. finishing) | chuva-es S4 |
 | Practice apart from delivery | chuva-es S4 |
 | Day-by-day plan and daily at the start of each session | chuva-es S4–S5 |

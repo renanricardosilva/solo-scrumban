@@ -2,6 +2,18 @@
 
 Como o projeto é conduzido: Scrum adaptado para uma pessoa, com quadro Kanban no GitHub Projects e o GitHub como ferramenta central. Segue o método [solo-scrumban](https://github.com/renanricardosilva/solo-scrumban), versão X.Y.Z.
 
+## Configuração do projeto
+
+Lida pelo Scrum Master (IA) no início de cada sessão. Para mudar, altere aqui, por PR.
+
+- **Product Owner:** <nome>
+- **Língua da conversa:** <ex.: português do Brasil>
+- **Língua dos artefatos** (issues, PRs, commits, docs): <ex.: português do Brasil>
+- **Ambiente:** <sistema operacional> · <terminal, ex.: PowerShell, bash> · <editor>
+- **Sprint:** <N> dias de trabalho, de <primeiro dia> a <último dia>; folga: <dia>; planejamento: <dia>
+- **Modo de operação:** gestor (a IA executa no repositório local e no GitHub) / guiado (o PO executa)
+- **Ambiente Python:** `.venv` (sim/não)
+
 ## Papéis
 
 - **Product Owner e desenvolvedor:** <nome>, que define as prioridades, toma as decisões de produto e executa o trabalho.
