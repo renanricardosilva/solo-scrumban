@@ -2,7 +2,7 @@
 # Creates (or updates) the extra labels of the solo-scrumban method in the current repository.
 # GitHub's default labels (enhancement, documentation, bug) are kept as they are.
 # Usage: from the repository folder, with gh authenticated:  bash create-labels.sh
-# Works in Git Bash on Windows. In PowerShell, run the "gh label create" lines one at a time.
+# Works in bash (Linux, macOS, Git Bash on Windows). In PowerShell, run the "gh label create" lines one at a time.
 set -euo pipefail
 
 create() { gh label create "$1" --color "$2" --description "$3" --force; }

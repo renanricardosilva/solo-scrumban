@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [Command format for Renan](#command-format-for-renan)
+- [Command format](#command-format)
 - [Kanban board (GitHub Projects)](#kanban-board-github-projects)
 - [Milestones = sprints](#milestones--sprints)
 - [Labels](#labels)
@@ -16,9 +16,9 @@
 - [New project](#new-project)
 - [Known git pitfalls](#known-git-pitfalls)
 
-## Command format for Renan
+## Command format
 
-Always like this (one command per box, no `&&`):
+Always like this, one command per box, never chained with `&&` or `;` (chaining fails in some shells and hides which step broke). Use the syntax of the terminal in the project settings:
 
 Creates the issue branch from the updated `main`:
 
@@ -82,11 +82,11 @@ Points live in the Project's `Points` field, not in labels.
 
 ## Issues
 
-The standard, as used in chuva-es (e.g., #42):
+The standard, as used in the reference project chuva-es (e.g., #42):
 
 - **Title in Conventional Commits format**, the same as the future PR and squash commit: `feat: Power BI conectado ao banco, com o modelo de dados`, `feat: views SQL de chuva mensal e climatologia por região`, `docs: fechamento da Sprint 6`.
 - **Body:** one sentence saying what the issue delivers, then **Critérios de aceite** as checkboxes. Criteria are concrete and verifiable (file paths, formats, what must not happen, e.g., "Nenhuma senha ou credencial no repositório"), and scope cuts are written into the criterion itself ("... fica para a história 1 (backlog)"). The last criterion is always **"Integrado ao `main` via PR revisado"**.
-- **Sidebar:** assignee Renan; type label (`enhancement`, `documentation`, `bug`); the project (Status, Points); the sprint milestone; dependencies in **Relationships → Blocked by / Is blocking** (GitHub's native issue dependencies, not text in the body).
+- **Sidebar:** assignee: the PO; type label (`enhancement`, `documentation`, `bug`); the project (Status, Points); the sprint milestone; dependencies in **Relationships → Blocked by / Is blocking** (GitHub's native issue dependencies, not text in the body).
 - **On closing:** calibration comment `estimado X · percebido Y: motivo`.
 
 Templates: `assets/templates/<lang>/github/ISSUE_TEMPLATE/` (`task.md`/`tarefa.md`, `bug.md`, `spike.md`). Copy them to the repository's `.github/ISSUE_TEMPLATE/` (the templates folder is named `github/`, without the dot, so the skill repository itself doesn't pick them up and remote tools can write it).
@@ -155,7 +155,7 @@ git push -u origin feat/carga-estacoes
 
 ## Pull requests
 
-The standard, as used in chuva-es (e.g., #94):
+The standard, as used in the reference project chuva-es (e.g., #94):
 
 - **Title** = the issue title in Conventional Commits, which becomes the squash commit; GitHub appends `(#N)` on merge.
 - **Body:** one sentence of summary, then a bullet list of what was delivered, **with evidence** (file paths, numbers, what was tested and when), then `Closes #N`. Lean: no long checklists; the acceptance criteria are ticked in the issue.
@@ -174,12 +174,12 @@ Closes #82
 ```
 
 **Delivering the PR text:**
-- Renan opens the PR → Claude gives two boxes: one with the title, one with the full Markdown body, ready to paste. If the body contains code blocks, the outer box uses four backticks instead of three so it doesn't break.
+- The PO opens the PR → Claude gives two boxes: one with the title, one with the full Markdown body, ready to paste. If the body contains code blocks, the outer box uses four backticks instead of three so it doesn't break.
 - Claude opens the PR (manager mode) → the body goes into the PR; in chat, only the link and a one-line summary.
 
 Before asking for the merge, Claude checks: green CI, acceptance criteria ticked in the issue, docs updated, no unwanted files in the diff.
 
-**Merge:** always **Squash and merge**, with the branch deleted. Merging is Renan's call (in manager mode, Claude merges only after "go ahead and merge").
+**Merge:** always **Squash and merge**, with the branch deleted. Merging is the PO's call (in manager mode, Claude merges only after "go ahead and merge").
 
 ## After the merge
 
@@ -212,7 +212,7 @@ With squash, `git branch -d` may complain that the branch is "not fully merged" 
 
 ## Manager mode: gh commands
 
-When Claude has an authenticated `gh`. In sessions where GraphQL is unavailable, use the REST API (`gh api repos/<owner>/<repo>/...`).
+Manager mode is the default. With an authenticated `gh`, Claude runs these itself and reports with links; they are listed here for reference and for guided mode. In sessions where GraphQL is unavailable, use the REST API (`gh api repos/<owner>/<repo>/...`).
 
 Create an issue (body from a file, to keep the checkboxes):
 
@@ -238,29 +238,30 @@ Calibration comment:
 gh issue comment 78 --body "Fechamento 09/12: estimado 5 · percebido 8 — QGIS travado no layout."
 ```
 
-Project fields (Points, Status) and issue dependencies need GraphQL (`gh project item-edit`). If it is unavailable, Claude lists what Renan should set on the board, item by item.
+Project fields (Points, Status) and issue dependencies need GraphQL (`gh project item-edit`). If it is unavailable, Claude lists what the PO should set on the board, item by item.
 
 ## New project
 
 Scrum Master's checklist (each item can be an issue of sprint 1, "Fundação"):
 
-1. Public repository, `README.md`, language `.gitignore`, MIT license.
-2. Copy from `assets/templates/<lang>/`: `github/ISSUE_TEMPLATE/*` → `.github/ISSUE_TEMPLATE/`, `github/pull_request_template.md` → `.github/`, the process doc (filled in), the ADR template as `0000` in the decisions folder and the retrospective template in the retrospectives folder. pt-BR: `docs/processo.md`, `docs/decisoes/0000-modelo.md`, `docs/retrospectivas/_modelo.md`. en: `docs/process.md`, `docs/decisions/0000-template.md`, `docs/retrospectives/_template.md`.
-3. Create the extra labels (`assets/scripts/create-labels.sh`).
-4. Create the Project with columns, the Points field and the views above, linked to the repository.
-5. README with: question or problem, product vision, user stories, stated limits, **roadmap in stages**, status, how to run, working method, author.
-6. ADR 0001 with the first structural decision (data source, architecture).
-7. Python environment: `.venv` created and ignored, `requirements.txt` and `requirements-dev.txt` with pinned versions, interpreter selected in VS Code (`references/quality.md#python-environment`).
-8. Test CI and `main` protection as soon as there is testable code.
-9. Sprint 1 planned (milestone, issues with criteria, points, day-by-day plan).
+1. Project settings agreed and recorded (`SKILL.md#project-settings`).
+2. Repository (public, if the PO wants it open), `README.md`, language `.gitignore`, license.
+3. Copy from `assets/templates/<lang>/`: `github/ISSUE_TEMPLATE/*` → `.github/ISSUE_TEMPLATE/`, `github/pull_request_template.md` → `.github/`, the process doc (filled in), the ADR template as `0000` in the decisions folder and the retrospective template in the retrospectives folder. pt-BR: `docs/processo.md`, `docs/decisoes/0000-modelo.md`, `docs/retrospectivas/_modelo.md`. en: `docs/process.md`, `docs/decisions/0000-template.md`, `docs/retrospectives/_template.md`.
+4. Create the extra labels (`assets/scripts/create-labels.sh`).
+5. Create the Project with columns, the Points field and the views above, linked to the repository.
+6. README with: question or problem, product vision, user stories, stated limits, **roadmap in stages**, status, how to run, working method, author.
+7. ADR 0001 with the first structural decision (data source, architecture).
+8. Python environment: `.venv` created and ignored, `requirements.txt` and `requirements-dev.txt` with pinned versions, interpreter selected in the editor (`references/quality.md#python-environment`).
+9. Test CI and `main` protection as soon as there is testable code.
+10. Sprint 1 planned (milestone, issues with criteria, points, day-by-day plan).
 
 ## Known git pitfalls
 
-Lessons from the retrospectives (chuva-es and ar-saude-es):
+Lessons from the retrospectives of the reference projects (chuva-es and ar-saude-es):
 
 - `git status` before every commit and every branch switch.
 - Check that the `.venv` is active (`(.venv)` in the prompt) before `pip install` or running code.
 - **Close the notebook, QGIS and Power BI before** `git switch`, `git pull` or `git merge` (open files get rewritten on disk).
 - Don't edit a branch after opening the PR without committing; fix a message before pushing with `git commit --amend`.
-- Close unused VS Code tabs (an old tab saved over a new file in sprint 3).
+- Close unused editor tabs (an old tab saved over a new file in sprint 3).
 - In README recipes, run **one command at a time**: pasting several at once let one error break the following steps unnoticed.

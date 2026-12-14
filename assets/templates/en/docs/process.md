@@ -2,6 +2,18 @@
 
 How this project is run: Scrum adapted for one person, with a Kanban board in GitHub Projects and GitHub as the central tool. It follows the [solo-scrumban](https://github.com/renanricardosilva/solo-scrumban) method, version X.Y.Z.
 
+## Project settings
+
+Read by the AI Scrum Master at the start of every session. Change them here, by PR.
+
+- **Product Owner:** <name>
+- **Conversation language:** <e.g., English>
+- **Artifact language** (issues, PRs, commits, docs): <e.g., English>
+- **Environment:** <OS> · <terminal, e.g., PowerShell, bash, zsh> · <editor>
+- **Sprint:** <N> working days, <first day> to <last day>; day off: <day>; planning: <day>
+- **Operating mode:** manager (Claude executes locally and on GitHub) / guided (the PO executes)
+- **Python environment:** `.venv` (yes/no)
+
 ## Roles
 
 - **Product Owner and developer:** <name>, who sets priorities, makes product decisions and does the work.

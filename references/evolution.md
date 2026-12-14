@@ -4,12 +4,12 @@
 
 1. **Origin:** every change comes from data (a retrospective, a repeated stumble, a metric) or from a state-of-the-art practice proposed as an experiment.
 2. **Proposal:** at the retrospective, Claude asks "should any change from this sprint become a rule of the skill?" and drafts it: the passage, the file, the reason and the originating sprint.
-3. **Decision:** the PO's (Renan). Without approval, the idea stays in this file as "to try".
+3. **Decision:** the PO's. Without approval, the idea stays in this file as "to try".
 4. **Delivery:** issue + PR in the skill repository (same flow as the projects), `CHANGELOG.md` updated, SemVer version:
    - **patch** (1.0.x): fixes to wording, examples, commands;
    - **minor** (1.x.0): new rule, template or practice;
    - **major** (x.0.0): change to roles, the sprint cycle or the Definition of Done.
-5. **Rollout:** ongoing projects adopt the change in the next sprint; each project's `docs/processo.md` records any local difference.
+5. **Rollout:** ongoing projects adopt the change in the next sprint; each project's process doc records any local difference.
 
 Limit: **at most one new experiment per sprint**, with a time box (usually one sprint) and a success criterion defined upfront. Methods change well when they change a little at a time.
 
@@ -17,7 +17,7 @@ Limit: **at most one new experiment per sprint**, with a time box (usually one s
 
 | Metric | Where | What for |
 |---|---|---|
-| Velocity (planned vs. delivered) | `docs/processo.md` | capacity for the next sprint |
+| Velocity (planned vs. delivered) | process doc | capacity for the next sprint |
 | Points per session | retrospective | daily projection and planning |
 | Calibration (estimated vs. perceived) | issue comments → retro | tune the poker; find underestimated kinds of work |
 | Retro promises kept | next retrospective | know whether changes stick |
@@ -44,7 +44,8 @@ References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, S
 | Written retrospective in the repository | chuva-es S1 |
 | CI with pytest and `main` protected by a ruleset | ar-saude-es S1 |
 | README recipe tested from scratch | chuva-es S3 |
-| One `.venv` per project; pinned `requirements.txt` / `requirements-dev.txt` | ar-saude-es; rule in skill v1.2.0 |
+| One `.venv` per project; pinned `requirements.txt` / `requirements-dev.txt` | ar-saude-es; skill v1.2.0 |
+| Project settings recorded per project; skill usable by any PO | skill v2.0.0 |
 
 ### To try (proposals; PO decides)
 

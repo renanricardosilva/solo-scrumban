@@ -2,6 +2,19 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [2.0.0] — 2026-12-14
+
+### Changed
+
+- **Generic skill:** the user is the Product Owner; no personal references in the rules. The original projects (chuva-es, ar-saude-es) become the reference projects, presented in the README as the method's origin.
+- Environment rules adapt to the user's OS, terminal and editor; one command per box stays universal.
+- README rewritten for any user (why, what it does, getting started, origin).
+- **Manager mode is the default** (maximum automation): Claude makes the changes locally and on GitHub; guided mode becomes the fallback when access is missing. Guardrails: PO decisions, merge only after the PO's go-ahead, ask before destructive actions, never handle secrets. Access check at the start of each session.
+
+### Added
+
+- **Project settings:** in the first session, Claude asks for the PO's name, conversation and artifact languages, environment, sprint cadence, operating mode and Python environment, and records them in the project's process doc (new "Project settings" section in both templates).
+
 ## [1.2.0] — 2026-12-14
 
 ### Changed

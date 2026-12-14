@@ -1,6 +1,6 @@
 # Ceremonies: the Scrum Master's script
 
-Claude runs every event. The formats below are the default output, written here in English; render them in the conversation language (pt-BR for Renan). Be brief when there is little to say. Every event ends with a clear action (what to do now) and, when git is involved, with commands in separate boxes.
+Claude runs every event. The formats below are the default output, written here in English; render them in the conversation language set in the project settings. Be brief when there is little to say. Every event ends with a clear action (what to do now) and, when git is involved, with commands in separate boxes.
 
 ## Contents
 
@@ -20,25 +20,25 @@ Claude runs every event. The formats below are the default output, written here 
 
 ### Inputs (Claude gathers them before starting)
 
-- Velocity of the last 3 sprints and points per session (`docs/processo.md`).
-- Sessions available in the sprint (ask Renan: days without a session, commitments, fatigue).
+- Velocity of the last 3 sprints and points per session (the process doc).
+- Sessions available in the sprint (ask the PO: days without a session, commitments, fatigue).
 - Leftovers from the previous sprint, plus "Impact on the plan" and "What I will change" from the last retro.
 - Current roadmap stage (README) and ordered backlog.
 
 ### Steps
 
-1. **Sprint goal** — Claude proposes 1 to 3 options tied to the roadmap stage; **Renan decides** (PO decision). One sentence, demonstrable.
-2. **Selection** — Renan picks the issues that serve the goal. Issues without acceptance criteria go through refinement before being estimated.
+1. **Sprint goal** — Claude proposes 1 to 3 options tied to the roadmap stage; **the PO decides**. One sentence, demonstrable.
+2. **Selection** — the PO picks the issues that serve the goal. Issues without acceptance criteria go through refinement before being estimated.
 3. **Planning poker** — for each issue:
    1. Claude restates the issue and its acceptance criteria in chat.
-   2. **Renan votes first**, without seeing Claude's vote (avoids anchoring).
+   2. **The PO votes first**, without seeing Claude's vote (avoids anchoring).
    3. Claude reveals its vote, with a one-line rationale (complexity, uncertainty, volume).
    4. If the votes are more than one step apart in the sequence (e.g., 3 vs. 8), each explains what they saw and they vote again.
-   5. **The final estimate is Renan's.** Use delivered issues as reference points ("similar to #64, which was an 8").
+   5. **The final estimate is the PO's.** Use delivered issues as reference points ("similar to #64, which was an 8").
    6. Above 8: propose splitting into smaller issues.
-4. **Capacity** — commitment ≈ recent average velocity, adjusted to the sessions available (points per session × sessions). Stretch ≈ 20% to 30% more, labeled `stretch`. If the commitment exceeds the ceiling, Claude says so and Renan cuts.
+4. **Capacity** — commitment ≈ recent average velocity, adjusted to the sessions available (points per session × sessions). Stretch ≈ 20% to 30% more, labeled `stretch`. If the commitment exceeds the ceiling, Claude says so and the PO cuts.
 5. **Day-by-day plan** — spread the issues across the sprint days (Mon, Tue, ...), respecting dependencies and leaving the last day light for wrap-up, review and retro.
-6. **Record on GitHub** — milestone with the description from `assets/templates/<lang>/milestone.md`; issues in the milestone, with Points and Status = Todo, assigned to Renan; stretch items labeled `stretch`; dependencies in Relationships → Blocked by.
+6. **Record on GitHub** — milestone with the description from `assets/templates/<lang>/milestone.md`; issues in the milestone, with Points and Status = Todo, assigned to the PO; stretch items labeled `stretch`; dependencies in Relationships → Blocked by.
 
 ### Output
 
@@ -79,7 +79,7 @@ Impediments/risks: ...
 Git state: <if known: current branch, anything uncommitted>
 ```
 
-Then Claude asks Renan only what is missing: "anything changed since last time? Does today's plan still hold?". If the plan changes, Claude updates the day-by-day plan (and the milestone, in manager mode).
+Then Claude asks the PO only what is missing: "anything changed since last time? Does today's plan still hold?". If the plan changes, Claude updates the day-by-day plan (and the milestone, in manager mode).
 
 First practical step of a coding session, one box each:
 
@@ -95,7 +95,7 @@ git switch main
 git pull
 ```
 
-In Python projects, activate the environment (PowerShell):
+In Python projects, activate the environment (Windows PowerShell shown; use the activation command for the project's terminal, see `quality.md#python-environment`):
 
 ```
 .\.venv\Scripts\Activate.ps1
@@ -113,17 +113,17 @@ pip install -r requirements-dev.txt
 
 ## End-of-day wrap-up
 
-**When:** at the end of every session (Renan says so, or Claude notices the session is ending). **Target length:** 5 to 10 min. Introduced at the chuva-es sprint 6 retro.
+**When:** at the end of every session (the PO says so, or Claude notices the session is ending). **Target length:** 5 to 10 min. Introduced at a retrospective of the reference project chuva-es (sprint 6).
 
 ### Steps
 
 1. **What got done** — issues worked on, what moved, PRs opened or merged.
-2. **Calibration** — for each issue worked on today, Claude asks Renan: "this issue was estimated at X; given the time and energy it took, what was it worth?". Claude gives its own reading, but the perceived value is Renan's. For issues still open, assess the part done ("so far, does it feel bigger or smaller than estimated?").
+2. **Calibration** — for each issue worked on today, Claude asks the PO: "this issue was estimated at X; given the time and energy it took, what was it worth?". Claude gives its own reading, but the perceived value is the PO's. For issues still open, assess the part done ("so far, does it feel bigger or smaller than estimated?").
 3. **Issue comment** — Claude provides one comment per issue, each in its own box (or posts it, in manager mode), in the repository language:
    ```
    Fechamento dd/mm: estimado 5 · percebido 8 — o layout levou o dobro por causa do QGIS travado.
    ```
-4. **Sprint projection** — points delivered + points left × sessions remaining (use today's and the average points per session). Say plainly: at this pace the commitment closes / closes with room for stretch / is at risk. If at risk, give the PO options (cut, split, accept the risk) and let Renan decide.
+4. **Sprint projection** — points delivered + points left × sessions remaining (use today's and the average points per session). Say plainly: at this pace the commitment closes / closes with room for stretch / is at risk. If at risk, give the PO options (cut, split, accept the risk) and let the PO decide.
 5. **Tomorrow's plan** — confirm or adjust the day-by-day plan.
 6. **Clean git** — nothing uncommitted or unpushed at the end of the day (separate boxes if needed):
    ```
@@ -157,7 +157,7 @@ Checklist for an issue ready to enter (INVEST):
 - **Small:** up to 8 points.
 - **Testable:** verifiable acceptance criteria, as checkboxes.
 
-Work discovered mid-sprint becomes an issue with points. Renan decides whether it goes in (swapped for something of the same size, or as stretch) or to the backlog.
+Work discovered mid-sprint becomes an issue with points. The PO decides whether it goes in (swapped for something of the same size, or as stretch) or to the backlog.
 
 ---
 
@@ -177,9 +177,9 @@ The review becomes the first part of the retrospective file ("Revisão: o que fo
 
 ## Retrospective
 
-**When:** right after the review. Recorded in `docs/retrospectivas/sprint-NN.md` using the retrospective template, in a closing PR (e.g., `docs: fecha a Sprint N com a receita testada e a retrospectiva`) that also updates the velocity history in `docs/processo.md` and closes the sprint's closing issue.
+**When:** right after the review. Recorded in `docs/retrospectives/sprint-NN.md` (pt-BR: `docs/retrospectivas/`) using the retrospective template, in a closing PR (e.g., `docs: close Sprint N with the tested recipe and the retrospective`) that also updates the velocity history in the process doc and closes the sprint's closing issue.
 
-Claude leads with questions, one section at a time, and writes from Renan's answers (the words and conclusions are his; Claude organizes, adds board data and points out what it saw):
+Claude leads with questions, one section at a time, and writes from the PO's answers (the words and conclusions are theirs; Claude organizes, adds board data and points out what it saw):
 
 1. **Promises from the previous sprint** — each one: kept, partly, or not, in one line.
 2. **Velocity** — planned vs. delivered, per session, calibration (estimated vs. perceived, from the issue comments), added scope.
@@ -197,7 +197,7 @@ Claude contributes Scrum Master observations backed by data (e.g., "three QGIS i
 ## Special situations
 
 - **Lost session** (illness, work, the unexpected): at the next daily, recompute the projection and give the PO options. It is not a failure; it is capacity data.
-- **Sprint closing on Sunday:** note the delay in the retro header (as in ar-saude-es sprint 1).
+- **Sprint closing on Sunday:** note the delay in the retro header (as in the reference project ar-saude-es, sprint 1).
 - **Two projects in parallel:** each has its own milestone and velocity; extra sessions are recorded in the project where they happened.
 - **External blocker** (API down, pending access): label the issue `blocked`, explain why in a comment, and the PO decides what goes in its place.
-- **Renan wants to skip an event:** he can (the PO decides), but Claude notes what is lost (e.g., no wrap-up, no calibration for the day) and offers the 1-minute version.
+- **The PO wants to skip an event:** they can (the PO decides), but Claude notes what is lost (e.g., no wrap-up, no calibration for the day) and offers the 1-minute version.
