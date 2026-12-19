@@ -13,6 +13,7 @@ Lida pelo Scrum Master (IA) no início de cada sessão. Para mudar, altere aqui,
 - **Sprint:** <N> dias de trabalho, de <primeiro dia> a <último dia>; folga: <dia>; planejamento: <dia>
 - **Modo de operação:** gestor (a IA executa no repositório local e no GitHub) / guiado (o PO executa)
 - **Ambiente Python:** `.venv` (sim/não)
+- **Extras do fechamento:** <ex.: apostila do projeto em `docs/apostila/`; portfólio em `<dono>/<repositório>`> (ou: nenhum)
 
 ## Papéis
 
@@ -31,7 +32,7 @@ Lida pelo Scrum Master (IA) no início de cada sessão. Para mudar, altere aqui,
 
 - Pontos na sequência de Fibonacci (1, 2, 3, 5, 8, 13), no campo **Estimate** do quadro; issues acima de 8 são quebradas.
 - Os pontos são **relativos, não horas**.
-- **Calibração:** ao fim de cada dia, um comentário curto em cada issue trabalhada ("estimado 5 · percebido 3: motivo").
+- **Calibração:** ao fim de cada dia, um comentário curto em cada issue trabalhada ("estimado 5 · percebido 3 · PO: 40 min: motivo"). Os pontos medem o esforço da dupla (PO e IA); o tempo do PO fica registrado à parte.
 - **Velocidade:** soma dos pontos das issues entregues numa sprint, conferida na retrospectiva.
 
 ## Fluxo de uma issue
