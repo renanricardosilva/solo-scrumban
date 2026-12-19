@@ -29,7 +29,7 @@ Claude runs every event. The formats below are the default output, written here 
 ### Steps
 
 1. **Sprint goal** — Claude proposes 1 to 3 options tied to the roadmap stage; **the PO decides**. One sentence, demonstrable.
-2. **Selection** — the PO picks the issues that serve the goal. Issues without acceptance criteria go through refinement before being estimated.
+2. **Selection** — the PO picks the issues that serve the goal. Issues without acceptance criteria go through refinement before being estimated. Criteria written as plain bullets (common in issues created sprints earlier) are converted to checkboxes on the spot: Claude edits the issue body, without changing the wording.
 3. **Planning poker** — for each issue:
    1. Claude restates the issue and its acceptance criteria in chat.
    2. **The PO votes first**, without seeing Claude's vote (avoids anchoring).
@@ -39,7 +39,7 @@ Claude runs every event. The formats below are the default output, written here 
    6. Above 8: propose splitting into smaller issues.
 4. **Capacity** — commitment ≈ recent average velocity, adjusted to the sessions available (points per session × sessions). Stretch ≈ 20% to 30% more, labeled `stretch`. If the commitment exceeds the ceiling, Claude says so and the PO cuts.
 5. **Day-by-day plan** — spread the issues across the sprint days (Mon, Tue, ...), respecting dependencies and leaving the last day light for wrap-up, review and retro.
-6. **Record on GitHub** — milestone with the description from `assets/templates/<lang>/milestone.md`; issues in the milestone, with Estimate and Status = Ready, assigned to the PO; stretch items labeled `stretch`; dependencies in Relationships → Blocked by.
+6. **Record on GitHub** — milestone with the description from `assets/templates/<lang>/milestone.md`; issues in the milestone, with Estimate and Status = Ready, assigned to the PO; stretch items labeled `stretch`; dependencies in Relationships → Blocked by. Last check before closing the planning: every issue in the milestone has its acceptance criteria as checkboxes, so they can be ticked as evidence when the issue closes.
 
 ### Output
 
