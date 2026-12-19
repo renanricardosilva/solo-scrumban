@@ -2,6 +2,14 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [2.3.0] — 2026-12-19
+
+### Added
+
+- **Sprint closing extras**, an optional project setting: documents kept up to date at every sprint closing, such as a project handbook and the PO's portfolio (`SKILL.md`, review step in `references/ceremonies.md`, process templates in English and Portuguese). From the chuva-es Sprint 7 retrospective.
+- **The PO's time in the calibration:** the end-of-day comment becomes `estimated · perceived · PO: time: why`, because in manager mode the points measure the pair's effort and hide the PO's (`SKILL.md`, wrap-up and retrospective in `references/ceremonies.md`, templates). From the chuva-es Sprint 7 retrospective, where three analysis issues came out far below their estimates.
+- Both practices listed as adopted in `references/evolution.md`.
+
 ## [2.2.0] — 2026-12-14
 
 ### Added

@@ -119,10 +119,10 @@ pip install -r requirements-dev.txt
 ### Steps
 
 1. **What got done** — issues worked on, what moved, PRs opened or merged.
-2. **Calibration** — for each issue worked on today, Claude asks the PO: "this issue was estimated at X; given the time and energy it took, what was it worth?". Claude gives its own reading, but the perceived value is the PO's. For issues still open, assess the part done ("so far, does it feel bigger or smaller than estimated?").
+2. **Calibration** — for each issue worked on today, Claude asks the PO: "this issue was estimated at X; given the time and energy it took, what was it worth?". Claude gives its own reading, but the perceived value is the PO's. For issues still open, assess the part done ("so far, does it feel bigger or smaller than estimated?"). In manager mode, also ask roughly how long the PO spent on the issue (reviewing, running, deciding): the points stay the pair's effort, and the PO's time is recorded apart.
 3. **Issue comment** — Claude provides one comment per issue, each in its own box (or posts it, in manager mode), in the repository language:
    ```
-   Fechamento dd/mm: estimado 5 · percebido 8 — o layout levou o dobro por causa do QGIS travado.
+   Fechamento dd/mm: estimado 5 · percebido 8 · PO: 40 min — o layout levou o dobro por causa do QGIS travado.
    ```
 4. **Sprint projection** — points delivered + points left × sessions remaining (use today's and the average points per session). Say plainly: at this pace the commitment closes / closes with room for stretch / is at risk. If at risk, give the PO options (cut, split, accept the risk) and let the PO decide.
 5. **Tomorrow's plan** — confirm or adjust the day-by-day plan.
@@ -136,7 +136,7 @@ pip install -r requirements-dev.txt
 ```
 ## Wrap-up — <weekday, dd/mm>
 Done: ...
-Calibration: #13 est. 3 · perc. 5 (why) · #12 est. 5 · perc. 5
+Calibration: #13 est. 3 · perc. 5 · PO 30 min (why) · #12 est. 5 · perc. 5 · PO 15 min
 Sprint: X/Y commitment pts · today's pace: P pts/session · Z pts left in W sessions
 Projection: commitment closes on <day> · stretch: likely / unlikely
 Tomorrow: #14
@@ -171,6 +171,7 @@ Work discovered mid-sprint becomes an issue with points. The PO decides whether 
 3. **Check:** each committed issue, delivered or not; undone issues go back to the backlog (or to the next sprint, by PO decision).
 4. **Product:** update status and roadmap in the README; record new decisions as ADRs.
 5. **Recipe test** (when the sprint touched installation or the pipeline): run the README from scratch, one command at a time.
+6. **Closing extras** (when set in the project settings): update the project handbook with what the sprint delivered and decided (concepts, standards, decisions and why), with a new line in its edition history; and update the portfolio case study with the sprint's results, in a PR in the portfolio's repository. Both are acceptance criteria of the sprint's closing issue.
 
 The review becomes the first part of the retrospective file ("Revisão: o que foi entregue").
 
@@ -183,7 +184,7 @@ The review becomes the first part of the retrospective file ("Revisão: o que fo
 Claude leads with questions, one section at a time, and writes from the PO's answers (the words and conclusions are theirs; Claude organizes, adds board data and points out what it saw):
 
 1. **Promises from the previous sprint** — each one: kept, partly, or not, in one line.
-2. **Velocity** — planned vs. delivered, per session, calibration (estimated vs. perceived, from the issue comments), added scope.
+2. **Velocity** — planned vs. delivered, per session, calibration (estimated vs. perceived and the PO's time, from the issue comments), added scope. A kind of work that keeps coming out below or above its estimate is a finding for the next poker.
 3. **What worked?**
 4. **What got in the way?** (process, tools, environment, real life)
 5. **What did I learn?** (technical, domain, method)

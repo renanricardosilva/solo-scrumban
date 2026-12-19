@@ -13,6 +13,7 @@ Read by the AI Scrum Master at the start of every session. Change them here, by 
 - **Sprint:** <N> working days, <first day> to <last day>; day off: <day>; planning: <day>
 - **Operating mode:** manager (Claude executes locally and on GitHub) / guided (the PO executes)
 - **Python environment:** `.venv` (yes/no)
+- **Sprint closing extras:** <e.g., project handbook in `docs/handbook/`; portfolio in `<owner>/<repository>`> (or: none)
 
 ## Roles
 
@@ -31,7 +32,7 @@ Read by the AI Scrum Master at the start of every session. Change them here, by 
 
 - Points on the Fibonacci sequence (1, 2, 3, 5, 8, 13), in the board's **Estimate** field; issues above 8 are split.
 - Points are **relative, not hours**.
-- **Calibration:** at the end of each day, a short comment on each issue worked on ("estimated 5 · perceived 3: why").
+- **Calibration:** at the end of each day, a short comment on each issue worked on ("estimated 5 · perceived 3 · PO: 40 min: why"). Points measure the effort of the pair (PO and AI); the PO's time is recorded apart.
 - **Velocity:** sum of the points of the issues delivered in a sprint, checked at the retrospective.
 
 ## Issue flow
