@@ -50,6 +50,7 @@ References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, S
 | Optional sprint closing extras: project handbook and portfolio | chuva-es S7; skill v2.3.0 |
 | PO's time recorded apart in the calibration (manager mode) | chuva-es S7; skill v2.3.0 |
 | Access check before sprint planning; automatic deletion of merged branches | solo-scrumban Sprint 1 (v2.2.0) |
+| Acceptance criteria checked as checkboxes at planning, for the whole commitment | ar-saude-es S2; skill v2.4.0 |
 
 ### To try (proposals; PO decides)
 

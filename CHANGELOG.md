@@ -2,6 +2,13 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [2.4.0] — 2026-12-19
+
+### Added
+
+- **Acceptance criteria checked at planning:** at selection, criteria written as plain bullets are converted to checkboxes; the planning ends with a check that every issue in the milestone has them (`SKILL.md` rule 4, planning steps 2 and 6 in `references/ceremonies.md`). From the ar-saude-es Sprint 2 retrospective, where two issues of the commitment reached their closing with plain bullets.
+- Practice listed as adopted in `references/evolution.md`.
+
 ## [2.3.0] — 2026-12-19
 
 ### Added
