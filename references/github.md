@@ -255,18 +255,19 @@ Project fields (Status, Estimate), linking the project and issue dependencies ne
 
 ## New project
 
-Scrum Master's checklist (each item can be an issue of sprint 1, "Fundação"):
+Scrum Master's checklist. Items 1 and 2 come before Sprint 1; each of the others can be an issue of sprint 1, "Fundação":
 
-1. Project settings agreed and recorded (`SKILL.md#project-settings`).
-2. Repository (public, if the PO wants it open), `README.md`, language `.gitignore`, license.
-3. Copy from `assets/templates/<lang>/`: `github/ISSUE_TEMPLATE/*` → `.github/ISSUE_TEMPLATE/`, `github/pull_request_template.md` → `.github/`, the process doc (filled in), the ADR template as `0000` in the decisions folder and the retrospective template in the retrospectives folder. pt-BR: `docs/processo.md`, `docs/decisoes/0000-modelo.md`, `docs/retrospectivas/_modelo.md`. en: `docs/process.md`, `docs/decisions/0000-template.md`, `docs/retrospectives/_template.md`.
-4. Create the extra labels (`assets/scripts/create-labels.sh`).
-5. Create the board from GitHub's Kanban template and set it up as in [Kanban board](#kanban-board-github-projects) (name, WIP limit, link, workflows, auto-delete branches).
-6. README with: question or problem, product vision, user stories, stated limits, **roadmap in stages**, status, how to run, working method, author.
-7. ADR 0001 with the first structural decision (data source, architecture).
-8. Python environment: `.venv` created and ignored, `requirements.txt` and `requirements-dev.txt` with pinned versions, interpreter selected in the editor (`references/quality.md#python-environment`).
-9. Test CI and `main` protection as soon as there is testable code.
-10. Sprint 1 planned (milestone, issues with criteria, points, day-by-day plan).
+1. Project settings agreed (`SKILL.md#project-settings`) and recorded in the process doc once the repository exists.
+2. **Discovery** closed with the PO's "go" (`references/discovery.md`); its document is the first one committed to the repository.
+3. Repository (public, if the PO wants it open), `README.md`, language `.gitignore`, license.
+4. Copy from `assets/templates/<lang>/`: `github/ISSUE_TEMPLATE/*` → `.github/ISSUE_TEMPLATE/`, `github/pull_request_template.md` → `.github/`, the discovery and process docs (filled in), the ADR template as `0000` in the decisions folder and the retrospective template in the retrospectives folder. pt-BR: `docs/concepcao.md`, `docs/processo.md`, `docs/decisoes/0000-modelo.md`, `docs/retrospectivas/_modelo.md`. en: `docs/discovery.md`, `docs/process.md`, `docs/decisions/0000-template.md`, `docs/retrospectives/_template.md`.
+5. Create the extra labels (`assets/scripts/create-labels.sh`).
+6. Create the board from GitHub's Kanban template and set it up as in [Kanban board](#kanban-board-github-projects) (name, WIP limit, link, workflows, auto-delete branches).
+7. README, from the discovery: question or problem, product vision, personas, user stories, stated limits, **roadmap in stages**, status, how to run, working method, author.
+8. ADR 0001 with the first structural decision (data source, architecture).
+9. Python environment: `.venv` created and ignored, `requirements.txt` and `requirements-dev.txt` with pinned versions, interpreter selected in the editor (`references/quality.md#python-environment`).
+10. Test CI and `main` protection as soon as there is testable code.
+11. Sprint 1 planned (milestone, issues with criteria, points, day-by-day plan).
 
 ## Known git pitfalls
 

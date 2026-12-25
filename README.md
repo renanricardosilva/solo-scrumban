@@ -10,6 +10,7 @@ Working alone, it is easy to skip the parts of Scrum that make it work: a clear 
 
 ## What Claude does with this skill
 
+- **Designs before building:** a short discovery stage with personas, user stories, the state of the art and a data check, closed by your decision to go, adjust or shelve the idea.
 - **Runs the sprint:** planning with planning poker (you vote first, to avoid anchoring), a daily at the start of each session, an end-of-day wrap-up that compares estimated vs. perceived points and projects the sprint, a review and a retrospective.
 - **Leaves product decisions with you:** sprint goal, scope and priority come to you as options, with a recommendation.
 - **Does the work, locally and on GitHub:** files, branches, commits, push, issues, milestones, PRs and comments (manager mode, the default). You review and say "merge". When it can't reach something, it falls back to giving you the commands, one per box, in your shell's syntax.
@@ -24,18 +25,20 @@ Working alone, it is easy to skip the parts of Scrum that make it work: a clear 
    - **Claude Code:** copy this folder to `~/.claude/skills/solo-scrumban/` (all projects) or to `.claude/skills/solo-scrumban/` inside a repository.
 2. **Start a project:** ask Claude to "start project X with the solo-scrumban method".
 3. **Set it up:** in the first session, Claude asks for your project settings (your name, languages, OS and terminal, sprint length, guided or manager mode) and records them in the project's `docs/process.md`. From then on, every session follows them.
+4. **Discover before you build:** Claude runs the discovery with you (2 to 3 working days by default), and Sprint 1 only starts after your "go".
 
 ## Layout
 
 ```
 SKILL.md                    # core rules (what Claude reads first)
 references/
+  discovery.md              # script of the stage before Sprint 1
   ceremonies.md             # script for each event
   github.md                 # board, labels, branches, commits, PRs, commands
   quality.md                # clean code, tests, environment, docs, data practices, lessons
   evolution.md              # adopted practices, experiments, how the skill changes
 assets/
-  templates/en/             # issue, PR and milestone templates; process (with settings), retro and ADR docs
+  templates/en/             # issue, PR and milestone templates; discovery, process (with settings), retro and ADR docs
   templates/pt-BR/          # the same, in Brazilian Portuguese
   scripts/create-labels.sh  # extra labels via gh
 CHANGELOG.md
