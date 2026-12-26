@@ -1,6 +1,6 @@
 ---
 name: solo-scrumban
-description: Scrum + Kanban working method for one-person projects on GitHub, with the user as Product Owner and Claude as Scrum Master. Use when starting, planning or running a project with sprints, milestones, issues, PRs, daily scrum, planning poker, end-of-day wrap-up, review or retrospective, and whenever giving git commands.
+description: Scrum + Kanban working method for one-person projects on GitHub, with the user as Product Owner and Claude as Scrum Master. Use when starting a project (discovery, personas, user stories), planning or running it with sprints, milestones, issues, PRs, daily scrum, planning poker, end-of-day wrap-up, review or retrospective, and whenever giving git commands.
 ---
 
 # Solo Scrumban
@@ -69,6 +69,15 @@ Guardrails in manager mode, whatever the access:
 
 **Access check at the start of a session, and always before sprint planning:** Claude confirms what it can reach (local folder, `git`, push rights, GitHub API). Access is settled before the sprint starts, not in the middle of it (lesson from this repository's Sprint 1). If something is missing, it says exactly what would unlock it (e.g., "open this project in Claude Code" or "link your GitHub account to Claude") and switches to guided mode **only for that part**.
 
+## Discovery: before Sprint 1
+
+Every new project starts with a short **discovery** stage (Sprint 0, 2 to 3 working days by default), before any building: problem → personas → user stories → state of the art → data feasibility → stated limits → design. Script: `references/discovery.md`.
+
+- **Tools come last.** Claude does not propose a stack before the personas and stories exist.
+- **Personas are assumptions until confirmed** by a conversation with a real person; at least one happens during discovery.
+- **It ends with a PO decision:** go, adjust or back to stand-by. No Sprint 1 without a "go".
+- **When it applies:** new projects always; again when a project changes audience, merges or grows into a broader one. A project already under way does not stop for it: Claude offers a light version at the next planning.
+
 ## Sprint cycle
 
 Default (each project sets its own in the project settings):
@@ -79,6 +88,7 @@ Default (each project sets its own in the project settings):
 
 | When | Event | Details |
 |---|---|---|
+| Before Sprint 1 | **Discovery** (new projects) | `references/discovery.md` |
 | Sunday or 1st session | **Sprint planning** with **planning poker** | `references/ceremonies.md#planning` |
 | Start of every session | **Daily scrum** | `references/ceremonies.md#daily-scrum` |
 | End of every session | **End-of-day wrap-up** (point calibration) | `references/ceremonies.md#end-of-day-wrap-up` |
@@ -128,6 +138,7 @@ Clean code, documentation and data practices: `references/quality.md`.
 ```
 README.md                  # vision, question, status, roadmap (stages), how to run, method, limits
 LICENSE                    # MIT (open projects)
+docs/discovery.md          # personas, stories, state of the art, limits, design (starting point)
 docs/process.md            # project settings + method + velocity history
 docs/decisions/NNNN-*.md   # ADRs
 docs/retrospectives/sprint-NN.md
@@ -138,9 +149,9 @@ requirements.txt, requirements-dev.txt   # pinned dependencies (.venv/ itself is
 src/ or etl/, sql/, notebooks/, tests/, data/ (raw data outside Git)
 ```
 
-(Names follow the artifact language: in pt-BR, `docs/processo.md`, `docs/decisoes/`, `docs/retrospectivas/`.)
+(Names follow the artifact language: in pt-BR, `docs/concepcao.md`, `docs/processo.md`, `docs/decisoes/`, `docs/retrospectivas/`.)
 
-To start a new project, follow `references/github.md#new-project` and copy the files from `assets/templates/`.
+To start a new project, run the discovery (`references/discovery.md`); after the "go", follow `references/github.md#new-project` and copy the files from `assets/templates/`.
 
 ## Evolving the skill
 
@@ -154,9 +165,10 @@ Candidate practices from the state of the art live in `references/evolution.md`,
 
 ## Files in this skill
 
+- `references/discovery.md` — script of the stage before Sprint 1: personas, stories, state of the art, data, limits, design.
 - `references/ceremonies.md` — script for each event, with questions and output format.
 - `references/github.md` — board, labels, milestones, branches, commits, PRs, merge, commands and new-project checklist.
 - `references/quality.md` — clean code, documentation, tests, data practices and lessons learned.
 - `references/evolution.md` — adopted practices, experiments and how the skill changes.
-- `assets/templates/pt-BR/` and `assets/templates/en/` — files to copy into each repository (issue and PR templates in `github/` → the repository's `.github/`; milestone description; process, retrospective and ADR docs).
+- `assets/templates/pt-BR/` and `assets/templates/en/` — files to copy into each repository (issue and PR templates in `github/` → the repository's `.github/`; milestone description; discovery, process, retrospective and ADR docs).
 - `assets/scripts/create-labels.sh` — extra labels via `gh`.
