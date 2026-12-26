@@ -21,6 +21,7 @@ Claude runs every event. The formats below are the default output, written here 
 ### Inputs (Claude gathers them before starting)
 
 - **Access check first:** local folder, `git`, push rights, GitHub API and the board. Anything missing is unlocked now, before the sprint starts (see `SKILL.md`, operating modes).
+- **Sprint 1 only:** the discovery document, closed with the PO's "go" (`references/discovery.md`). Without it, discovery comes first.
 - Velocity of the last 3 sprints and points per session (the process doc).
 - Sessions available in the sprint (ask the PO: days without a session, commitments, fatigue).
 - Leftovers from the previous sprint, plus "Impact on the plan" and "What I will change" from the last retro.
@@ -169,7 +170,7 @@ Work discovered mid-sprint becomes an issue with points. The PO decides whether 
 1. **Demo:** what is done and demonstrable (dashboard, query, workflow running, map). Claude suggests how to demo each deliverable.
 2. **Goal met?** Yes / partly / no, and why.
 3. **Check:** each committed issue, delivered or not; undone issues go back to the backlog (or to the next sprint, by PO decision).
-4. **Product:** update status and roadmap in the README; record new decisions as ADRs.
+4. **Product:** say which user story moved forward; update status and roadmap in the README; record new decisions as ADRs.
 5. **Recipe test, as an outsider** (when the sprint touched installation or the pipeline): Claude runs the README from scratch, one command at a time, in a **clean clone with a fresh environment, no credentials and no local data**, as someone who has just found the repository. No other person is needed. Look for steps that only work with the PO's login, files or cloud account; each one is fixed or gets an alternative in the README. What cannot be run there (a blocked network, a private service) is recorded as **not tested**, never as passed.
 6. **Closing extras** (when set in the project settings): update the project handbook with what the sprint delivered and decided (concepts, standards, decisions and why), with a new line in its edition history; and update the portfolio case study with the sprint's results, in a PR in the portfolio's repository. Both are acceptance criteria of the sprint's closing issue.
 

@@ -26,7 +26,7 @@ Limit: **at most one new experiment per sprint**, with a time box (usually one s
 
 ## Practices: adopted and to try
 
-References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, SemVer 2.0, Keep a Changelog, ADRs (Michael Nygard; MADR format), Diátaxis (documentation), Clean Code / Refactoring (Martin, Fowler), data engineering practices (layers, idempotency, data contracts).
+References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, SemVer 2.0, Keep a Changelog, ADRs (Michael Nygard; MADR format), Diátaxis (documentation), Lean Inception (Paulo Caroli), proto-personas (Lean UX, Jeff Gothelf) and CRISP-DM's business understanding (discovery), Clean Code / Refactoring (Martin, Fowler), data engineering practices (layers, idempotency, data contracts).
 
 ### Adopted
 
@@ -52,6 +52,7 @@ References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, S
 | PO's time recorded apart in the calibration (manager mode) | chuva-es S7; skill v2.3.0 |
 | Access check before sprint planning; automatic deletion of merged branches | solo-scrumban Sprint 1 (v2.2.0) |
 | Acceptance criteria checked as checkboxes at planning, for the whole commitment | ar-saude-es S2; skill v2.4.0 |
+| Discovery before Sprint 1 (personas, stories, state of the art, data check, design), closed by a PO decision; under evaluation in the next new project (see the experiment log) | vision and stories: chuva-es S2; as a stage: skill v2.5.0 |
 
 ### To try (proposals; PO decides)
 
@@ -76,4 +77,4 @@ Each with the problem it solves and a success criterion. Claude proposes at most
 
 | Sprint | Project | Experiment | Result | Decision |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| Sprint 0 | next new project | Discovery stage, time box of 2 to 3 working days | Pending. Success: closed within the time box, at least one persona confirmed by a real conversation, and at least one change of scope, source or design made because of it | Pending: PO, at the Sprint 1 retrospective |

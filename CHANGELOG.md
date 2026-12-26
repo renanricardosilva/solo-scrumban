@@ -12,6 +12,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 - Practice listed as adopted in `references/evolution.md`.
 
+## [2.5.0] — 2026-12-25
+
+### Added
+
+- **Discovery stage before Sprint 1** (`references/discovery.md`): problem, personas, user stories, state of the art, data feasibility, stated limits and design, in a time box of 2 to 3 working days, closed by a PO decision (go, adjust or back to stand-by). From chuva-es, the first project, where vision and stories were written, and ar-saude-es, where the step was skipped because nothing said when it happens.
+- Discovery document template in English (`discovery.md`) and Brazilian Portuguese (`concepcao.md`).
+- Experiment log entry in `references/evolution.md`, with the criterion to evaluate the stage in the next new project.
+
+### Changed
+
+- Sprint 1 planning requires a discovery closed with a "go"; the review says which user story moved forward (`references/ceremonies.md`).
+- The new-project checklist runs discovery right after the project settings, before Sprint 1, and the README is written from it (`references/github.md`).
+
 ## [2.4.0] — 2026-12-19
 
 ### Added
