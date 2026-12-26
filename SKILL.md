@@ -116,7 +116,7 @@ Commands, naming, labels, board setup and standard texts: `references/github.md`
 An issue is only done when:
 
 - [ ] every acceptance criterion has been checked and ticked;
-- [ ] the code runs from scratch following the README (tested recipe, in a fresh `.venv`), with every dependency pinned in the requirements files;
+- [ ] the code runs from scratch following the README (tested recipe, in a clean clone with a fresh `.venv` and no credentials), with every dependency pinned in the requirements files;
 - [ ] there is at least one test for the main rule of the deliverable (when there is code);
 - [ ] the work is in `main` through a reviewed PR, with green CI;
 - [ ] README, ADRs and `docs/` reflect what was done, with no claim lacking evidence.

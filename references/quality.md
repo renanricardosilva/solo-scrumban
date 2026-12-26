@@ -62,7 +62,7 @@ Every claim has evidence: a file, a query, a test, or a dated source.
 4. Stated limits and known limitations.
 5. Data sources (with retrieval date).
 6. Architecture (simple diagram).
-7. **How to run from scratch** — tested recipe, with date, one command per block, starting with cloning, creating and activating the `.venv` and installing the requirements.
+7. **How to run from scratch** — tested recipe, with date, one command per block, starting with cloning, creating and activating the `.venv` and installing the requirements. It must work for someone without the PO's credentials; steps that need them say so and give an alternative (test: `ceremonies.md`, review).
 8. Roadmap in stages, with checkboxes.
 9. Working method (link to the process doc) and decisions (links to ADRs).
 10. Author.

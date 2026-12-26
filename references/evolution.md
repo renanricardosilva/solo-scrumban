@@ -44,6 +44,7 @@ References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, S
 | Written retrospective in the repository | chuva-es S1 |
 | CI with pytest and `main` protected by a ruleset | ar-saude-es S1 |
 | README recipe tested from scratch | chuva-es S3 |
+| Recipe test as an outsider: clean clone, no credentials, no local data | ar-saude-es S3; skill v2.6.0 |
 | One `.venv` per project; pinned `requirements.txt` / `requirements-dev.txt` | ar-saude-es; skill v1.2.0 |
 | Project settings recorded per project; skill usable by any PO | skill v2.0.0 |
 | Board from GitHub's Kanban template (Ready, In review, Estimate) with WIP limit 1 in progress | skill v2.1.0 |

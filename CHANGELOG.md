@@ -2,6 +2,16 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [2.6.0] — 2026-12-26
+
+### Changed
+
+- **Recipe test as an outsider:** at the review, Claude runs the README in a clean clone, with a fresh environment, no credentials and no local data; what cannot be run there is recorded as not tested (`references/ceremonies.md`, Definition of Done in `SKILL.md`, `references/quality.md`). From the ar-saude-es Sprint 3 retrospective, where this test showed that the main download fetched 0 of 310 files for anyone without access to the project's cloud account.
+
+### Added
+
+- Practice listed as adopted in `references/evolution.md`.
+
 ## [2.4.0] — 2026-12-19
 
 ### Added
