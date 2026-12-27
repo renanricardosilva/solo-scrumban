@@ -2,13 +2,11 @@
 
 - **Period:** mm/dd/yyyy to mm/dd/yyyy (<note: days without a session, delay>)
 - **Goal:** <sprint goal>
-- **Result:** <goal met / partly / not met>; <commitment delivered (X points)>; <stretch>
+- **What was delivered:** see the [review](../reviews/sprint-NN.md)
 
-## Review: what was delivered
+## The sprint as a story
 
-- **<Deliverable>** (#N, PR #M): <what it does and the main finding, with numbers>.
-- **Unplanned:** <added work, with the issue>.
-- **Not started:** <issue, and where it goes>.
+<3 to 6 lines from the field diary: how the week went, the turning points>.
 
 ## Promises from Sprint N−1
 
@@ -33,10 +31,6 @@
 ## What I learned
 
 - **<area>:** <concepts and tools>.
-
-## Impact on the plan
-
-- <stage completed / roadmap change / candidates for the next sprint>.
 
 ## What I will change next sprint
 

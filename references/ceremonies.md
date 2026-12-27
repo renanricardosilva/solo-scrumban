@@ -126,8 +126,15 @@ pip install -r requirements-dev.txt
    Fechamento dd/mm: estimado 5 · percebido 8 · PO: 40 min — o layout levou o dobro por causa do QGIS travado.
    ```
 4. **Sprint projection** — points delivered + points left × sessions remaining (use today's and the average points per session). Say plainly: at this pace the commitment closes / closes with room for stretch / is at risk. If at risk, give the PO options (cut, split, accept the risk) and let the PO decide.
-5. **Tomorrow's plan** — confirm or adjust the day-by-day plan.
-6. **Clean git** — nothing uncommitted or unpushed at the end of the day (separate boxes if needed):
+5. **Field diary** — Claude drafts the day's entry (4 to 8 lines) from what happened in the session, shows it to the PO, and records it after the PO corrects it or adds to it. It tells the day as a story, not as a task list:
+   - what we set out to do and what actually happened;
+   - what surprised us (a wrong prediction, an odd number, a bug);
+   - what got in the way, however small, and what it cost;
+   - what was learned or decided, and why.
+
+   **Where:** a dated comment on the sprint's closing issue, so it needs no PR and is in one place at the closing. The PO may choose another place in the project settings. In a public repository the diary is public: names, internal work matters and personal issues stay out of it. Claude never invents a feeling or a difficulty the PO did not express.
+6. **Tomorrow's plan** — confirm or adjust the day-by-day plan.
+7. **Clean git** — nothing uncommitted or unpushed at the end of the day (separate boxes if needed):
    ```
    git status
    ```
@@ -140,6 +147,7 @@ Done: ...
 Calibration: #13 est. 3 · perc. 5 · PO 30 min (why) · #12 est. 5 · perc. 5 · PO 15 min
 Sprint: X/Y commitment pts · today's pace: P pts/session · Z pts left in W sessions
 Projection: commitment closes on <day> · stretch: likely / unlikely
+Diary: <draft of the day's entry, for the PO to correct or complete>
 Tomorrow: #14
 Git pending: none / <what>
 ```
@@ -165,7 +173,9 @@ Work discovered mid-sprint becomes an issue with points. The PO decides whether 
 
 ## Review
 
-**When:** last session of the sprint, before the retrospective.
+**When:** last session of the sprint, before the retrospective. **It looks at the product:** what was delivered and what that changes in the plan. How the work went belongs to the retrospective (Scrum Guide 2020 keeps them as two events with different purposes).
+
+Recorded in `docs/reviews/sprint-NN.md` (pt-BR: `docs/revisoes/`), using the review template.
 
 1. **Demo:** what is done and demonstrable (dashboard, query, workflow running, map). Claude suggests how to demo each deliverable.
 2. **Goal met?** Yes / partly / no, and why.
@@ -174,24 +184,27 @@ Work discovered mid-sprint becomes an issue with points. The PO decides whether 
 5. **Recipe test, as an outsider** (when the sprint touched installation or the pipeline): Claude runs the README from scratch, one command at a time, in a **clean clone with a fresh environment, no credentials and no local data**, as someone who has just found the repository. No other person is needed. Look for steps that only work with the PO's login, files or cloud account; each one is fixed or gets an alternative in the README. What cannot be run there (a blocked network, a private service) is recorded as **not tested**, never as passed.
 6. **Closing extras** (when set in the project settings): update the project handbook with what the sprint delivered and decided (concepts, standards, decisions and why), with a new line in its edition history; and update the portfolio case study with the sprint's results, in a PR in the portfolio's repository. Both are acceptance criteria of the sprint's closing issue.
 
-The review becomes the first part of the retrospective file ("Revisão: o que foi entregue").
+7. **Impact on the plan** — what changes in the roadmap and backlog; candidates for the next sprint.
+
+The review ends with the PO accepting, or not, what was delivered. Only then does the retrospective start.
 
 ---
 
 ## Retrospective
 
-**When:** right after the review. Recorded in `docs/retrospectives/sprint-NN.md` (pt-BR: `docs/retrospectivas/`) using the retrospective template, in a closing PR (e.g., `docs: close Sprint N with the tested recipe and the retrospective`) that also updates the velocity history in the process doc and closes the sprint's closing issue.
+**When:** after the review is closed. **It looks at the work:** the process, the tools, the pair, the method. It does not list deliverables again; it links to the review. Recorded in `docs/retrospectives/sprint-NN.md` (pt-BR: `docs/retrospectivas/`) using the retrospective template, in a closing PR (e.g., `docs: close Sprint N with the tested recipe and the retrospective`) that also updates the velocity history in the process doc and closes the sprint's closing issue.
+
+**Before asking anything, Claude reads the sprint's field diary and presents its thread in a few lines**, so the PO answers from the record and not only from memory.
 
 Claude leads with questions, one section at a time, and writes from the PO's answers (the words and conclusions are theirs; Claude organizes, adds board data and points out what it saw):
 
 1. **Promises from the previous sprint** — each one: kept, partly, or not, in one line.
 2. **Velocity** — planned vs. delivered, per session, calibration (estimated vs. perceived and the PO's time, from the issue comments), added scope. A kind of work that keeps coming out below or above its estimate is a finding for the next poker.
 3. **What worked?**
-4. **What got in the way?** (process, tools, environment, real life)
+4. **What got in the way?** (process, tools, environment, real life) — start from the obstacles in the diary
 5. **What did I learn?** (technical, domain, method)
-6. **Impact on the plan** — what changes in the roadmap and backlog; candidates for the next sprint.
-7. **What I will change next sprint** — at most 3 concrete, verifiable changes.
-8. **Evolving the skill** — "should any change from this sprint become a rule of the skill?" (see `evolution.md`).
+6. **What I will change next sprint** — at most 3 concrete, verifiable changes.
+7. **Evolving the skill** — "should any change from this sprint become a rule of the skill?" (see `evolution.md`).
 
 Claude contributes Scrum Master observations backed by data (e.g., "three QGIS issues came out with perceived above estimated: worth an uncertainty factor for QGIS?"). Don't sugarcoat or hide problems.
 

@@ -13,6 +13,7 @@ Read by the AI Scrum Master at the start of every session. Change them here, by 
 - **Sprint:** <N> working days, <first day> to <last day>; day off: <day>; planning: <day>
 - **Operating mode:** manager (Claude executes locally and on GitHub) / guided (the PO executes)
 - **Python environment:** `.venv` (yes/no)
+- **Field diary:** <comments on the sprint's closing issue (default) / another place>
 - **Sprint closing extras:** <e.g., project handbook in `docs/handbook/`; portfolio in `<owner>/<repository>`> (or: none)
 
 ## Roles
@@ -25,8 +26,8 @@ Read by the AI Scrum Master at the start of every session. Change them here, by 
 - **Length:** six working days (Monday to Saturday), Sunday off.
 - **Planning:** each sprint has a **goal**, a **commitment** and **stretch** items (label `stretch`), recorded in a GitHub milestone, with a day-by-day plan.
 - **Daily scrum:** at the start of each session — what was done, what got in the way, what to do today.
-- **End-of-day wrap-up:** at the end of each session — point calibration (estimated vs. perceived, commented on the issue) and sprint projection.
-- **Closing:** review (what was delivered, against the goal) and retrospective (how the work went and what changes), recorded in `docs/retrospectives/`.
+- **End-of-day wrap-up:** at the end of each session — point calibration (estimated vs. perceived, commented on the issue), field diary (a short account of the day) and sprint projection.
+- **Closing:** two separate events. The **review** looks at the product (what was delivered, against the goal, and what changes in the plan; `docs/reviews/`). The **retrospective** looks at the work (how it went and what changes in the method; `docs/retrospectives/`).
 
 ## Estimation: planning poker
 

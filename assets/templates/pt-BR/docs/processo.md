@@ -13,6 +13,7 @@ Lida pelo Scrum Master (IA) no início de cada sessão. Para mudar, altere aqui,
 - **Sprint:** <N> dias de trabalho, de <primeiro dia> a <último dia>; folga: <dia>; planejamento: <dia>
 - **Modo de operação:** gestor (a IA executa no repositório local e no GitHub) / guiado (o PO executa)
 - **Ambiente Python:** `.venv` (sim/não)
+- **Diário de campo:** <comentários na issue de fechamento da sprint (padrão) / outro lugar>
 - **Extras do fechamento:** <ex.: apostila do projeto em `docs/apostila/`; portfólio em `<dono>/<repositório>`> (ou: nenhum)
 
 ## Papéis
@@ -25,8 +26,8 @@ Lida pelo Scrum Master (IA) no início de cada sessão. Para mudar, altere aqui,
 - **Duração:** seis dias de trabalho (segunda a sábado), com folga no domingo.
 - **Planejamento:** cada sprint tem um **objetivo**, um **compromisso** e um **desafio** (label `stretch`), registrados numa milestone do GitHub, com um plano por dia.
 - **Daily:** no início de cada sessão — o que foi feito, o que travou e o que fazer hoje.
-- **Fechamento do dia:** no fim de cada sessão — calibração dos pontos (estimado × percebido, comentado na issue) e projeção da sprint.
-- **Encerramento:** review (o que foi entregue, comparado ao objetivo) e retrospectiva (como foi o trabalho e o que muda), registrada em `docs/retrospectivas/`.
+- **Fechamento do dia:** no fim de cada sessão — calibração dos pontos (estimado × percebido, comentado na issue), diário de campo (um relato curto do dia) e projeção da sprint.
+- **Encerramento:** dois eventos separados. A **revisão** trata do produto (o que foi entregue, comparado ao objetivo, e o que muda no plano; `docs/revisoes/`). A **retrospectiva** trata do trabalho (como foi e o que muda no método; `docs/retrospectivas/`).
 
 ## Estimativa: planning poker
 

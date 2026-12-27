@@ -42,6 +42,8 @@ References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, S
 | Native issue dependencies (Blocked by / Is blocking) | chuva-es |
 | ADRs with dated revisions | chuva-es S1 |
 | Written retrospective in the repository | chuva-es S1 |
+| Review and retrospective as separate events, one document each | chuva-es S8; skill v2.7.0 |
+| Field diary at the end-of-day wrap-up; under evaluation (see the experiment log) | chuva-es S8; skill v2.7.0 |
 | CI with pytest and `main` protected by a ruleset | ar-saude-es S1 |
 | README recipe tested from scratch | chuva-es S3 |
 | Recipe test as an outsider: clean clone, no credentials, no local data | ar-saude-es S3; skill v2.6.0 |
@@ -78,3 +80,4 @@ Each with the problem it solves and a success criterion. Claude proposes at most
 | Sprint | Project | Experiment | Result | Decision |
 |---|---|---|---|---|
 | Sprint 0 | next new project | Discovery stage, time box of 2 to 3 working days | Pending. Success: closed within the time box, at least one persona confirmed by a real conversation, and at least one change of scope, source or design made because of it | Pending: PO, at the Sprint 1 retrospective |
+| Sprint 9 | chuva-es | Field diary, one entry per session, for one sprint | Pending. Success: an entry in every session, up to 5 minutes each, and at least one retro answer that came from the diary and not from memory | Pending: PO, at the Sprint 9 retrospective |

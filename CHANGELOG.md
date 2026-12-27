@@ -2,6 +2,18 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [2.7.0] — 2026-12-27
+
+### Added
+
+- **Field diary** at the end-of-day wrap-up: Claude drafts a short account of the day (what happened, what surprised, what got in the way, what was decided) and the PO corrects or completes it. By default, a dated comment on the sprint's closing issue; read before the retrospective. From the chuva-es Sprint 8 retrospective, where the PO could not remember what had got in the way, while the issue comments recorded several small obstacles.
+- Review templates in English (`review.md`) and Brazilian Portuguese (`revisao.md`).
+- Experiment log entry for the diary, with a time box and a success criterion.
+
+### Changed
+
+- **Review and retrospective are formally separate:** the review looks at the product and holds the deliverables, the recipe test and the impact on the plan (`docs/reviews/`); the retrospective looks at the work and links to the review instead of repeating it (`docs/retrospectives/`). Changed in `SKILL.md`, `references/ceremonies.md` and the retrospective and process templates.
+
 ## [2.6.0] — 2026-12-26
 
 ### Changed
