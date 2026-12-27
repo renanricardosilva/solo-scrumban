@@ -2,13 +2,11 @@
 
 - **Período:** dd/mm/aaaa a dd/mm/aaaa (<observação: dias sem sessão, atraso>)
 - **Objetivo:** <objetivo da sprint>
-- **Resultado:** <objetivo atingido / parcialmente / não>; <compromisso entregue (X pontos)>; <desafio>
+- **O que foi entregue:** ver a [revisão](../revisoes/sprint-NN.md)
 
-## Revisão: o que foi entregue
+## A sprint em uma história
 
-- **<Entrega>** (#N, PR #M): <o que faz e o achado principal, com números>.
-- **Fora do planejado:** <trabalho acrescentado, com a issue>.
-- **Não iniciado:** <issue, para onde volta>.
+<3 a 6 linhas a partir do diário de campo: como foi a semana, os momentos de virada>.
 
 ## As promessas da Sprint N−1
 
@@ -33,10 +31,6 @@
 ## O que aprendi
 
 - **<área>:** <conceitos e ferramentas>.
-
-## Impacto no plano
-
-- <etapa concluída / mudança no roteiro / candidatos para a próxima sprint>.
 
 ## O que vou mudar na próxima sprint
 

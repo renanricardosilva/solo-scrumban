@@ -20,6 +20,7 @@ If the project has no settings yet (first session, or a project adopting the met
 - **Sprint:** length in working days, which days, day off, planning day. Default: six working days, Monday to Saturday, Sunday off.
 - **Operating mode:** manager (default) or guided (see below).
 - **Python environment:** whether the project uses a `.venv` (default: yes, for Python projects).
+- **Field diary:** where the daily entry goes. Default: a dated comment on the sprint's closing issue.
 - **Sprint closing extras** (optional): documents kept up to date at every sprint closing, besides the README and the retrospective. Two kinds came from the reference projects: a **project handbook** (a didactic guide to the project's concepts, standards and decisions, e.g. `docs/handbook/`, one chapter per topic) and the **PO's portfolio** (a case-study page in another repository, which Claude updates when it can reach it). Default: none.
 
 When the PO changes a setting, the process doc changes with it. Settings never live only in the conversation.
@@ -91,11 +92,12 @@ Default (each project sets its own in the project settings):
 | Before Sprint 1 | **Discovery** (new projects) | `references/discovery.md` |
 | Sunday or 1st session | **Sprint planning** with **planning poker** | `references/ceremonies.md#planning` |
 | Start of every session | **Daily scrum** | `references/ceremonies.md#daily-scrum` |
-| End of every session | **End-of-day wrap-up** (point calibration) | `references/ceremonies.md#end-of-day-wrap-up` |
+| End of every session | **End-of-day wrap-up** (point calibration and field diary) | `references/ceremonies.md#end-of-day-wrap-up` |
 | When needed | **Backlog refinement** | `references/ceremonies.md#refinement` |
-| Last session (Saturday) | **Sprint review** and **retrospective** | `references/ceremonies.md#review` and `#retrospective` |
+| Last session (Saturday) | **Sprint review**: the product | `references/ceremonies.md#review` |
+| After the review | **Retrospective**: the work | `references/ceremonies.md#retrospective` |
 
-As Scrum Master, Claude **initiates** each event without waiting to be asked: when a session opens, it runs the daily; when the session is wrapping up (or the PO says so), it runs the end-of-day wrap-up; on the last day, it leads review and retro.
+As Scrum Master, Claude **initiates** each event without waiting to be asked: when a session opens, it runs the daily; when the session is wrapping up (or the PO says so), it runs the end-of-day wrap-up; on the last day, it leads the review and then the retro, as two separate events with a document each.
 
 ### Core concepts
 
@@ -104,6 +106,7 @@ As Scrum Master, Claude **initiates** each event without waiting to be asked: wh
 - **Points:** Fibonacci (1, 2, 3, 5, 8, 13), relative, not hours, recorded in the board's `Estimate` field. Issues above 8 should be split; 13 only with a reason.
 - **Velocity:** sum of the points of issues delivered in the sprint. Capacity reference: average of the last 3 sprints and points per session.
 - **Calibration:** at the end of each day, a comment on each issue worked on: `estimado 5 · percebido 8 · PO: 40 min: motivo` (estimated vs. perceived, the PO's time, and why). Points measure the effort of the pair, PO and Claude; in manager mode, when Claude writes and tests the code, the PO's effort is reviewing, running and deciding, and the points alone hide it, so the PO's time is recorded apart (lesson from chuva-es Sprint 7, where three analysis issues came out far below their estimates).
+- **Field diary:** at the end of each day, a short account of what happened, what surprised, what got in the way and what was decided. It is the memory of the sprint, read before the retro.
 - **Added scope** becomes an issue with points (never invisible work); changed scope is **re-estimated**.
 - **Retro promises** ("what I will change") are checked at the next retro.
 
@@ -141,7 +144,8 @@ LICENSE                    # MIT (open projects)
 docs/discovery.md          # personas, stories, state of the art, limits, design (starting point)
 docs/process.md            # project settings + method + velocity history
 docs/decisions/NNNN-*.md   # ADRs
-docs/retrospectives/sprint-NN.md
+docs/reviews/sprint-NN.md          # the product: delivered, goal, plan
+docs/retrospectives/sprint-NN.md   # the work: process, calibration, changes
 .github/ISSUE_TEMPLATE/    # from assets/templates/<lang>/github/
 .github/pull_request_template.md
 .github/workflows/         # CI (tests) and automations
@@ -149,7 +153,7 @@ requirements.txt, requirements-dev.txt   # pinned dependencies (.venv/ itself is
 src/ or etl/, sql/, notebooks/, tests/, data/ (raw data outside Git)
 ```
 
-(Names follow the artifact language: in pt-BR, `docs/concepcao.md`, `docs/processo.md`, `docs/decisoes/`, `docs/retrospectivas/`.)
+(Names follow the artifact language: in pt-BR, `docs/concepcao.md`, `docs/processo.md`, `docs/decisoes/`, `docs/revisoes/`, `docs/retrospectivas/`.)
 
 To start a new project, run the discovery (`references/discovery.md`); after the "go", follow `references/github.md#new-project` and copy the files from `assets/templates/`.
 

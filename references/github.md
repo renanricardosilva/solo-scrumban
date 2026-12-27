@@ -181,7 +181,8 @@ Fechamento da Sprint 6.
 
 - Receita do README testada do zero em 12/12/2026, num banco descartável: igual ao banco principal em 12 conferências (3.578.640 medições, ...).
 - `docs/processo.md`: velocidade da Sprint 6 (42 de 42, em 5 sessões).
-- `docs/retrospectivas/sprint-06.md`: revisão, promessas, velocidade, o que funcionou, o que travou, o que aprendi e o que muda.
+- `docs/revisoes/sprint-06.md`: o que foi entregue, objetivo, teste da receita e impacto no plano.
+- `docs/retrospectivas/sprint-06.md`: promessas, velocidade, o que funcionou, o que travou, o que aprendi e o que muda.
 
 Closes #82
 ```
@@ -260,7 +261,7 @@ Scrum Master's checklist. Items 1 and 2 come before Sprint 1; each of the others
 1. Project settings agreed (`SKILL.md#project-settings`) and recorded in the process doc once the repository exists.
 2. **Discovery** closed with the PO's "go" (`references/discovery.md`); its document is the first one committed to the repository.
 3. Repository (public, if the PO wants it open), `README.md`, language `.gitignore`, license.
-4. Copy from `assets/templates/<lang>/`: `github/ISSUE_TEMPLATE/*` → `.github/ISSUE_TEMPLATE/`, `github/pull_request_template.md` → `.github/`, the discovery and process docs (filled in), the ADR template as `0000` in the decisions folder and the retrospective template in the retrospectives folder. pt-BR: `docs/concepcao.md`, `docs/processo.md`, `docs/decisoes/0000-modelo.md`, `docs/retrospectivas/_modelo.md`. en: `docs/discovery.md`, `docs/process.md`, `docs/decisions/0000-template.md`, `docs/retrospectives/_template.md`.
+4. Copy from `assets/templates/<lang>/`: `github/ISSUE_TEMPLATE/*` → `.github/ISSUE_TEMPLATE/`, `github/pull_request_template.md` → `.github/`, the discovery and process docs (filled in), the ADR template as `0000` in the decisions folder, the review template in the reviews folder and the retrospective template in the retrospectives folder. pt-BR: `docs/concepcao.md`, `docs/processo.md`, `docs/decisoes/0000-modelo.md`, `docs/revisoes/_modelo.md`, `docs/retrospectivas/_modelo.md`. en: `docs/discovery.md`, `docs/process.md`, `docs/decisions/0000-template.md`, `docs/reviews/_template.md`, `docs/retrospectives/_template.md`.
 5. Create the extra labels (`assets/scripts/create-labels.sh`).
 6. Create the board from GitHub's Kanban template and set it up as in [Kanban board](#kanban-board-github-projects) (name, WIP limit, link, workflows, auto-delete branches).
 7. README, from the discovery: question or problem, product vision, personas, user stories, stated limits, **roadmap in stages**, status, how to run, working method, author.
