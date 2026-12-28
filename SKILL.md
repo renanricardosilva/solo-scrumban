@@ -21,7 +21,8 @@ If the project has no settings yet (first session, or a project adopting the met
 - **Operating mode:** manager (default) or guided (see below).
 - **Python environment:** whether the project uses a `.venv` (default: yes, for Python projects).
 - **Field diary:** where the daily entry goes. Default: a dated comment on the sprint's closing issue.
-- **Sprint closing extras** (optional): documents kept up to date at every sprint closing, besides the README and the retrospective. Two kinds came from the reference projects: a **project handbook** (a didactic guide to the project's concepts, standards and decisions, e.g. `docs/handbook/`, one chapter per topic) and the **PO's portfolio** (a case-study page in another repository, which Claude updates when it can reach it). Default: none.
+- **Project handbook** (standard): a didactic guide to the project's concepts, standards and decisions, and why, in the repository (`docs/handbook/`; in pt-BR, `docs/apostila/`), one chapter per topic, with a glossary and an edition table. The first edition is written at the first sprint closing (or at the next one, in a project adopting the method midway) and updated at every closing after that. If the PO prefers not to have one, the settings say so.
+- **Other closing extras** (optional): other documents kept up to date at every sprint closing, such as the **PO's portfolio** (a case-study page in another repository, which Claude updates when it can reach it). Default: none.
 
 When the PO changes a setting, the process doc changes with it. Settings never live only in the conversation.
 

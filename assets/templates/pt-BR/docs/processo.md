@@ -14,7 +14,8 @@ Lida pelo Scrum Master (IA) no início de cada sessão. Para mudar, altere aqui,
 - **Modo de operação:** gestor (a IA executa no repositório local e no GitHub) / guiado (o PO executa)
 - **Ambiente Python:** `.venv` (sim/não)
 - **Diário de campo:** <comentários na issue de fechamento da sprint (padrão) / outro lugar>
-- **Extras do fechamento:** <ex.: apostila do projeto em `docs/apostila/`; portfólio em `<dono>/<repositório>`> (ou: nenhum)
+- **Apostila do projeto:** `docs/apostila/`, atualizada no fechamento de cada sprint, com uma linha na tabela de edições
+- **Outros extras do fechamento:** <ex.: portfólio em `<dono>/<repositório>`> (ou: nenhum)
 
 ## Papéis
 

@@ -182,7 +182,10 @@ Recorded in `docs/reviews/sprint-NN.md` (pt-BR: `docs/revisoes/`), using the rev
 3. **Check:** each committed issue, delivered or not; undone issues go back to the backlog (or to the next sprint, by PO decision).
 4. **Product:** say which user story moved forward; update status and roadmap in the README; record new decisions as ADRs.
 5. **Recipe test, as an outsider** (when the sprint touched installation or the pipeline): Claude runs the README from scratch, one command at a time, in a **clean clone with a fresh environment, no credentials and no local data**, as someone who has just found the repository. No other person is needed. Look for steps that only work with the PO's login, files or cloud account; each one is fixed or gets an alternative in the README. What cannot be run there (a blocked network, a private service) is recorded as **not tested**, never as passed.
-6. **Closing extras** (when set in the project settings): update the project handbook with what the sprint delivered and decided (concepts, standards, decisions and why), with a new line in its edition history; and update the portfolio case study with the sprint's results, in a PR in the portfolio's repository. Both are acceptance criteria of the sprint's closing issue.
+6. **Project handbook** (every sprint, unless the settings opt out): update it with what the sprint delivered and decided (concepts, standards, decisions and why), with a new line in its edition history. Every number comes from a repository document or a checked output, and internal links are tested. If it does not exist yet, write the first edition now.
+7. **Closing extras** (when set in the project settings): for example, update the portfolio case study with the sprint's results, in a PR in the portfolio's repository.
+
+The handbook and the extras are acceptance criteria of the sprint's closing issue, which is created at planning.
 
 7. **Impact on the plan** — what changes in the roadmap and backlog; candidates for the next sprint.
 

@@ -2,6 +2,12 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [2.8.0] — 2026-12-28
+
+### Changed
+
+- **The project handbook is standard:** every project has one, with the first edition at the first sprint closing and an update at every closing after that; the PO may opt out in the settings (`SKILL.md`, review steps in `references/ceremonies.md`, process templates in English and Portuguese, `references/evolution.md`). As an optional extra, it was missed in ar-saude-es for three sprints. Other closing extras, such as the portfolio, remain optional.
+
 ## [2.7.0] — 2026-12-27
 
 ### Added
