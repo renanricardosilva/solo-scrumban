@@ -14,7 +14,8 @@ Read by the AI Scrum Master at the start of every session. Change them here, by 
 - **Operating mode:** manager (Claude executes locally and on GitHub) / guided (the PO executes)
 - **Python environment:** `.venv` (yes/no)
 - **Field diary:** <comments on the sprint's closing issue (default) / another place>
-- **Sprint closing extras:** <e.g., project handbook in `docs/handbook/`; portfolio in `<owner>/<repository>`> (or: none)
+- **Project handbook:** `docs/handbook/`, updated at every sprint closing, with a new line in its edition table
+- **Other closing extras:** <e.g., portfolio in `<owner>/<repository>`> (or: none)
 
 ## Roles
 

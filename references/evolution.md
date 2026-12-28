@@ -50,7 +50,8 @@ References: Scrum Guide (2020), Kanban Guide (2020), Conventional Commits 1.0, S
 | One `.venv` per project; pinned `requirements.txt` / `requirements-dev.txt` | ar-saude-es; skill v1.2.0 |
 | Project settings recorded per project; skill usable by any PO | skill v2.0.0 |
 | Board from GitHub's Kanban template (Ready, In review, Estimate) with WIP limit 1 in progress | skill v2.1.0 |
-| Optional sprint closing extras: project handbook and portfolio | chuva-es S7; skill v2.3.0 |
+| Project handbook, updated at every sprint closing (optional in v2.3.0, standard since v2.8.0) | chuva-es S7; ar-saude-es S4 |
+| Other sprint closing extras, optional: portfolio | chuva-es S7; skill v2.3.0 |
 | PO's time recorded apart in the calibration (manager mode) | chuva-es S7; skill v2.3.0 |
 | Access check before sprint planning; automatic deletion of merged branches | solo-scrumban Sprint 1 (v2.2.0) |
 | Acceptance criteria checked as checkboxes at planning, for the whole commitment | ar-saude-es S2; skill v2.4.0 |
